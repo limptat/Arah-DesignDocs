@@ -44,7 +44,7 @@ This file is for Claude and other AI coding tools: everything in ARAH Design Doc
 - Hairlines and tints are `color-ice` at low opacity, never a grey: 7% panel borders, 8–10% control borders, 14% field borders; 3–6% fills on quiet buttons, 10% when pressed.
 - One primary action per view, in `color-sea` with a white label.
 - The logo's two colours are the brand: **Sea Blue** (`color-sea`, the up chevron and the wordmark) and **Electric Cyan** (`color-electric`, the down chevron).
-- `color-electric` is for focus, selection, signal and the route on a map: its line and the arrow driving it. The destination is marked with the ARAH symbol, the tip of its lower chevron on the spot.
+- `color-electric` is for focus, selection, signal and the route on a map: its line and the arrow driving it. The destination is a location pin in `color-electric` with the ARAH symbol inside it.
 - **System colours are not brand colours.** Status uses only the four system colours: `color-ok` (green: done, valid, approved), `color-warn` (amber: needs attention, waiting), `color-alert` (red: blocked, missing, errors, destructive) and `color-info` (indigo: information, in review), plus grey for not started and a hatched fill for unknown. The brand colours (Signature Blue, Sea Blue, Electric Cyan, Aqua Teal) never show a status.
 - Solid state marks (`.state-done`, `.state-attention`, `.state-blocked`) use the brighter `color-*-mark` fills with a `color-on-mark` icon; the amber mark always takes an ink icon, never white.
 - **On a map**: the route is `color-electric` (Sea Blue by day); streets are `color-ice` hairlines at low opacity (minor streets 16%, main roads 34% and drawn with their width), the expressway brighter (50%), bridges the brightest (62%), water `color-sea` at low opacity, parks a fine dot screen, and labels are mono with a halo in the page colour. Traffic is small lights in the line colour. A status on the map still uses the system colours, with its word.
@@ -801,7 +801,7 @@ A slider for a value on a scale, such as the opacity of the traffic layer on the
 - `.express`, `.median`, `.pylon`, `.cable`: The expressway, over everything, with its median, and the pylons and cables of its bridge
 - `.traffic`: Traffic: small lights on the arterials and the expressway, in the neutral line colour; login.js sets size and fade by distance
 - `.train`: The train, on the railway
-- `.route`, `.here`, `.here-ring`, `.pin`, `.pin-down`, `.eta`, `.trail`, `.trail-grad`, `.arrow`, `.arrow-halo`, `.ping`: A route (login.js): the line, the start dot and its pulse, the symbol, the time and distance, the arrow and its trail, the ping
+- `.route`, `.here`, `.here-ring`, `.pin`, `.pin-hole`, `.pin-up`, `.pin-down`, `.eta`, `.trail`, `.trail-grad`, `.arrow`, `.arrow-halo`, `.ping`: A route (login.js): the line, the start dot and its pulse, the pin, the time and distance, the arrow and its trail, the ping
 
 ## Dark and light mode
 

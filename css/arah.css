@@ -2612,21 +2612,21 @@
   stroke-width: 0.8;
 }
 .roads .channel {
-  fill: #00338F;
-  fill-opacity: 0.3;
+  fill: #026BE3;
+  fill-opacity: 0.04;
 }
 [data-color-mode="light"] .roads .channel {
   fill: #026BE3;
-  fill-opacity: 0.07;
+  fill-opacity: 0.03;
 }
 .roads .ripple {
-  stroke: #5AA9FF;
+  stroke: #026BE3;
   stroke-opacity: 0.3;
-  stroke-width: 0.7;
+  stroke-width: 0.6;
 }
 [data-color-mode="light"] .roads .ripple {
   stroke: #026BE3;
-  stroke-opacity: 0.28;
+  stroke-opacity: 0.16;
 }
 .roads .pond {
   fill: #026BE3;
@@ -2652,81 +2652,76 @@
 }
 .roads .land {
   fill: var(--roads-line);
-  fill-opacity: 0.018;
+  fill-opacity: 0.01;
 }
 .roads .green {
-  fill: var(--color-aqua);
-  fill-opacity: 0.07;
-  stroke: var(--color-aqua);
-  stroke-opacity: 0.16;
+  fill: var(--roads-line);
+  fill-opacity: 0.025;
+  stroke-opacity: 0.12;
   stroke-width: 0.6;
 }
 .roads .glow {
   stroke: #026BE3;
-  stroke-opacity: 0.09;
-  stroke-width: 13;
+  stroke-opacity: 0.03;
+  stroke-width: 11;
 }
 [data-color-mode="light"] .roads .glow {
-  stroke-opacity: 0.05;
+  stroke-opacity: 0.015;
 }
 .roads .contour {
-  stroke: var(--color-aqua);
-  stroke-opacity: 0.3;
+  stroke-opacity: 0.13;
   stroke-width: 0.7;
 }
 .roads .tree {
-  stroke: var(--color-aqua);
-  stroke-opacity: 0.34;
-  stroke-width: 3;
+  stroke-opacity: 0.17;
+  stroke-width: 2.6;
 }
 .roads .tree-far {
-  stroke-opacity: 0.3;
-  stroke-width: 1.9;
+  stroke-opacity: 0.15;
+  stroke-width: 1.7;
 }
 .roads .wall {
   fill: var(--roads-line);
   @supports (color: color-mix(in lab, red, red)) {
-    fill: color-mix(in srgb, var(--roads-line) 5%, var(--color-abyss));
+    fill: color-mix(in srgb, var(--roads-line) 2%, var(--color-abyss));
   }
-  stroke-opacity: 0.12;
+  stroke-opacity: 0.09;
   stroke-width: 0.5;
 }
 .roads .roof {
   fill: var(--roads-line);
   @supports (color: color-mix(in lab, red, red)) {
-    fill: color-mix(in srgb, var(--roads-line) 12%, var(--color-abyss));
+    fill: color-mix(in srgb, var(--roads-line) 5.5%, var(--color-abyss));
   }
-  stroke-opacity: 0.2;
+  stroke-opacity: 0.11;
   stroke-width: 0.5;
 }
 [data-color-mode="light"] .roads .wall {
-  fill: color-mix(in srgb, #00338F 13%, #EFF4F8);
+  fill: color-mix(in srgb, #00338F 8%, #EFF4F8);
 }
 [data-color-mode="light"] .roads .roof {
-  fill: #FBFDFF;
-  stroke-opacity: 0.22;
+  fill: color-mix(in srgb, #00338F 3.5%, #EFF4F8);
+  stroke-opacity: 0.1;
 }
 .roads .lit {
-  stroke: var(--roads-accent);
-  stroke-opacity: 0.5;
-  stroke-width: 0.9;
+  stroke-opacity: 0.2;
+  stroke-width: 0.8;
   stroke-linecap: butt;
 }
 .roads .roof-line {
-  stroke-opacity: 0.4;
+  stroke-opacity: 0.28;
   stroke-width: 0.7;
 }
 .roads .pitch {
-  stroke: var(--color-aqua);
-  stroke-opacity: 0.55;
+  stroke-opacity: 0.3;
   stroke-width: 0.8;
 }
 .roads .station {
   fill: var(--roads-line);
   @supports (color: color-mix(in lab, red, red)) {
-    fill: color-mix(in srgb, var(--roads-line) 12%, var(--color-abyss));
+    fill: color-mix(in srgb, var(--roads-line) 5.5%, var(--color-abyss));
   }
-  stroke-opacity: 0.4;
+  stroke-opacity: 0.3;
   stroke-width: 0.7;
 }
 .roads .minor {
@@ -2755,7 +2750,7 @@
   stroke-opacity: 0.28;
 }
 .roads .zebra {
-  stroke-opacity: 0.42;
+  stroke-opacity: 0.28;
   stroke-width: 3;
   stroke-linecap: butt;
   stroke-dasharray: 1.2 1.3;
@@ -2833,20 +2828,25 @@
   opacity: 0;
 }
 .roads-live .pin {
-  fill: #F7F7F7;
+  fill: var(--roads-accent);
   stroke: var(--color-abyss);
-  stroke-width: 3;
+  stroke-width: 2;
   paint-order: stroke;
-  stroke-linejoin: round;
+}
+.roads-live .pin-hole {
+  fill: var(--color-abyss);
+}
+.roads-live .pin-up {
+  fill: #F7F7F7;
 }
 .roads-live .pin-down {
   fill: #00CCFF;
 }
-[data-color-mode="light"] .roads-live .pin {
-  fill: #026BE3;
+[data-color-mode="light"] .roads-live .pin-hole {
+  fill: #FFFFFF;
 }
-[data-color-mode="light"] .roads-live .pin-down {
-  fill: #00CCFF;
+[data-color-mode="light"] .roads-live .pin-up {
+  fill: #026BE3;
 }
 .roads-live .eta {
   fill: var(--roads-accent);
