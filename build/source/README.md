@@ -11,7 +11,7 @@ Developers: the **For developers** section has every token as copy-ready Tailwin
 - Hairlines and tints are `color-ice` at low opacity, never a grey: 7% panel borders, 8–10% control borders, 14% field borders; 3–6% fills on quiet buttons, 10% when pressed.
 - One primary action per view, in `color-sea` with a white label.
 - The logo's two colours are the brand: **Sea Blue** (`color-sea`, the up chevron and the wordmark) and **Electric Cyan** (`color-electric`, the down chevron).
-- `color-electric` is for focus, selection, signal and the route on a map: its line, the pin and the arrow driving it.
+- `color-electric` is for focus, selection, signal and the route on a map: its line and the arrow driving it. The destination is marked with the ARAH symbol, the tip of its lower chevron on the spot.
 - **System colours are not brand colours.** Status uses only the four system colours: `color-ok` (green: done, valid, approved), `color-warn` (amber: needs attention, waiting), `color-alert` (red: blocked, missing, errors, destructive) and `color-info` (indigo: information, in review), plus grey for not started and a hatched fill for unknown. The brand colours (Signature Blue, Sea Blue, Electric Cyan, Aqua Teal) never show a status.
 - Solid state marks (`.state-done`, `.state-attention`, `.state-blocked`) use the brighter `color-*-mark` fills with a `color-on-mark` icon; the amber mark always takes an ink icon, never white.
 - **On a map**: the route is `color-electric` (Sea Blue by day); streets are `color-ice` hairlines at low opacity (minor streets 16%, main roads 34% and drawn with their width), the expressway brighter (50%), bridges the brightest (62%), water `color-sea` at low opacity, parks a fine dot screen, and labels are mono with a halo in the page colour. Traffic is small lights in the line colour. A status on the map still uses the system colours, with its word.
@@ -72,6 +72,6 @@ Developers: the **For developers** section has every token as copy-ready Tailwin
 
 - Line icons on a 24px grid, 2px stroke, round caps and joins, no fill, drawn inline as SVG with `stroke="currentColor"` so they take the text colour. They come from Lucide (lucide.dev, ISC License): take any new icon from Lucide, so it matches.
 - Default size 16px (`size-4`) beside 13–14px text, 18–20px in large buttons. A confirmation tick uses a 2.5px stroke.
-- A solid glyph only where a shape must read at a glance: the play triangle in "Check route", and the pin at the end of a route on a map.
+- A solid glyph only where a shape must read at a glance: the play triangle in "Check route".
 - Icon-only buttons always have an `aria-label` and a tooltip with the same words (`data-tip`).
 - The four seats have their own icons: navigation (driver), route (dispatcher), truck (fleet manager) and eye (viewer). *Explore the demo* uses the compass.

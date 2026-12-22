@@ -131,7 +131,7 @@ site_comp_css = site_comp_css.replace('url("../img/', 'url("img/')
 # The page loads platform's classes next to its own (docs.css). A platform class with the same name as one of the page's
 # own would restyle the page (platform's 12px legend .swatch once squashed the colour cards), so the build says so.
 SHARED_OK = {"btn", "dialog", "mode-switch", "mode-switching", "tab", "sr-only",   # platform's, adjusted on purpose by docs.css
-             "minor", "express", "river", "bank", "park", "pond", "park-path", "foot", "road", "deck", "lane", "rail", "rail-ties", "truss", "median", "cable", "pylon", "dot", "city", "route"}   # the city: .roads ... in platform,
+             "minor", "express", "river", "bank", "park", "pond", "park-path", "land", "green", "channel", "ripple", "contour", "tree", "tree-far", "glow", "zebra", "wall", "roof", "lit", "roof-line", "pitch", "station", "road", "deck", "lane", "rail", "rail-ties", "truss", "median", "cable", "pylon", "dot", "city", "route"}   # the city: .roads ... in platform,
                                                                                          # .hero-roads ... here, so they never clash
 _cls = lambda t: set(re.findall(r"(?<![\w\\-])\.([a-zA-Z][\w-]*)", re.sub(r"/\*.*?\*/", "", t, flags=re.S)))
 for _c in sorted((_cls((HERE / "docs.css").read_text()) & _cls(site_comp_css)) - SHARED_OK):
@@ -663,10 +663,10 @@ AI_RULES = f"""- Build screens from ARAH's component classes: {COMP_CLASSES}. Us
 - Dark mode is the default. Light mode swaps the same tokens under `data-color-mode="light"` on `<html>`, so never write a separate light colour into a component. Load `js/color-mode.js` in the `<head>`, before the stylesheet. Put `data-color-mode="dark"` on an area that must stay dark, such as video.
 - State lives in attributes, and the styles follow them: `aria-checked` on switches, `aria-selected` on tabs, `aria-current="page"` on nav links, `aria-pressed` on toggle buttons, `aria-invalid` on fields, and `disabled`. Bind your framework's state to these attributes.
 - One primary button (`btn-primary`) per view. `btn-danger` is only for stop and delete, behind a confirmation dialog.
-- On a map, the route (its line, the pin, the arrow driving it) is `color-electric` (`#026BE3` by day); streets are `color-ice` hairlines at low opacity, main roads drawn with their width and a step brighter; water is `color-sea` at low opacity. A status on the map still uses the system colours, with its word.
+- On a map, the route (its line and the arrow driving it) is `color-electric` (`#026BE3` by day); streets are `color-ice` hairlines at low opacity, main roads drawn with their width and a step brighter; water is `color-sea` at low opacity. A status on the map still uses the system colours, with its word.
 - Icon-only buttons need an `aria-label` and a `data-tip` tooltip with the same words. Keep the visible focus outline on everything interactive.
 - Icons come from Lucide (lucide.dev, ISC License): inline SVG line icons on a 24px grid, 2px stroke, `stroke="currentColor"`. Take any new icon from Lucide, so it matches.
-- Write the product name in capitals, as the wordmark does: ARAH. Don't add “AI”. The full name is ARAH Platform."""
+- Write the product name in capitals, as the wordmark does: ARAH. Don't add “AI”. The name stands alone: no “Platform” after it."""
 CLAUDE_MD = f"""# ARAH
 
 This project's screens use the ARAH Design Kit. {LEAD} Follow these rules for every change to the UI.

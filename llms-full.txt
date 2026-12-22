@@ -13,10 +13,10 @@ This file is for Claude and other AI coding tools: everything in ARAH Design Doc
 - Dark mode is the default. Light mode swaps the same tokens under `data-color-mode="light"` on `<html>`, so never write a separate light colour into a component. Load `js/color-mode.js` in the `<head>`, before the stylesheet. Put `data-color-mode="dark"` on an area that must stay dark, such as video.
 - State lives in attributes, and the styles follow them: `aria-checked` on switches, `aria-selected` on tabs, `aria-current="page"` on nav links, `aria-pressed` on toggle buttons, `aria-invalid` on fields, and `disabled`. Bind your framework's state to these attributes.
 - One primary button (`btn-primary`) per view. `btn-danger` is only for stop and delete, behind a confirmation dialog.
-- On a map, the route (its line, the pin, the arrow driving it) is `color-electric` (`#026BE3` by day); streets are `color-ice` hairlines at low opacity, main roads drawn with their width and a step brighter; water is `color-sea` at low opacity. A status on the map still uses the system colours, with its word.
+- On a map, the route (its line and the arrow driving it) is `color-electric` (`#026BE3` by day); streets are `color-ice` hairlines at low opacity, main roads drawn with their width and a step brighter; water is `color-sea` at low opacity. A status on the map still uses the system colours, with its word.
 - Icon-only buttons need an `aria-label` and a `data-tip` tooltip with the same words. Keep the visible focus outline on everything interactive.
 - Icons come from Lucide (lucide.dev, ISC License): inline SVG line icons on a 24px grid, 2px stroke, `stroke="currentColor"`. Take any new icon from Lucide, so it matches.
-- Write the product name in capitals, as the wordmark does: ARAH. Don't add “AI”. The full name is ARAH Platform.
+- Write the product name in capitals, as the wordmark does: ARAH. Don't add “AI”. The name stands alone: no “Platform” after it.
 
 ## Set up
 
@@ -44,7 +44,7 @@ This file is for Claude and other AI coding tools: everything in ARAH Design Doc
 - Hairlines and tints are `color-ice` at low opacity, never a grey: 7% panel borders, 8–10% control borders, 14% field borders; 3–6% fills on quiet buttons, 10% when pressed.
 - One primary action per view, in `color-sea` with a white label.
 - The logo's two colours are the brand: **Sea Blue** (`color-sea`, the up chevron and the wordmark) and **Electric Cyan** (`color-electric`, the down chevron).
-- `color-electric` is for focus, selection, signal and the route on a map: its line, the pin and the arrow driving it.
+- `color-electric` is for focus, selection, signal and the route on a map: its line and the arrow driving it. The destination is marked with the ARAH symbol, the tip of its lower chevron on the spot.
 - **System colours are not brand colours.** Status uses only the four system colours: `color-ok` (green: done, valid, approved), `color-warn` (amber: needs attention, waiting), `color-alert` (red: blocked, missing, errors, destructive) and `color-info` (indigo: information, in review), plus grey for not started and a hatched fill for unknown. The brand colours (Signature Blue, Sea Blue, Electric Cyan, Aqua Teal) never show a status.
 - Solid state marks (`.state-done`, `.state-attention`, `.state-blocked`) use the brighter `color-*-mark` fills with a `color-on-mark` icon; the amber mark always takes an ink icon, never white.
 - **On a map**: the route is `color-electric` (Sea Blue by day); streets are `color-ice` hairlines at low opacity (minor streets 16%, main roads 34% and drawn with their width), the expressway brighter (50%), bridges the brightest (62%), water `color-sea` at low opacity, parks a fine dot screen, and labels are mono with a halo in the page colour. Traffic is small lights in the line colour. A status on the map still uses the system colours, with its word.
@@ -105,7 +105,7 @@ This file is for Claude and other AI coding tools: everything in ARAH Design Doc
 
 - Line icons on a 24px grid, 2px stroke, round caps and joins, no fill, drawn inline as SVG with `stroke="currentColor"` so they take the text colour. They come from Lucide (lucide.dev, ISC License): take any new icon from Lucide, so it matches.
 - Default size 16px (`size-4`) beside 13–14px text, 18–20px in large buttons. A confirmation tick uses a 2.5px stroke.
-- A solid glyph only where a shape must read at a glance: the play triangle in "Check route", and the pin at the end of a route on a map.
+- A solid glyph only where a shape must read at a glance: the play triangle in "Check route".
 - Icon-only buttons always have an `aria-label` and a tooltip with the same words (`data-tip`).
 - The four seats have their own icons: navigation (driver), route (dispatcher), truck (fleet manager) and eye (viewer). *Explore the demo* uses the compass.
 
@@ -119,7 +119,7 @@ Dark is the default mode. Names match the Tailwind v4 theme in `tailwind/styles.
 | --- | --- | --- | --- | --- |
 | `--color-signature` | #00338F | #00338F | `bg-signature text-signature border-signature` | ASH Signature Blue, shared with Smart GeoRisk and AIROV: large brand moments, such as the light rising from the street on the login page; by day the line colour of the map (streets, labels) and large mono readouts on `color-trench` (11.2:1). Never text in dark mode (1.6:1 on `color-trench`). |
 | `--color-sea` | #026BE3 | #026BE3 | `bg-sea text-sea border-sea` | Sea Blue, the ARAH wordmark and the logo's first chevron. Fills of primary buttons (white label, 4.98:1), avatars, selected seats and the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill; the river and the horizon haze on the login map. Not text in dark mode (3.6:1 on `color-trench`). |
-| `--color-electric` | #00CCFF | #0079A8 | `bg-electric text-electric border-electric` | Electric Cyan, the logo's second chevron. Focus outline on every control, selection, the current-page underline in dark mode, signal text, and the route on a map (the line, the pin, the arrow driving it). As text it reads on `color-trench` and `color-hull` in both modes (4.88:1 light); on `color-abyss` in light mode it is 4.41:1, so use it there only at 24px or larger. |
+| `--color-electric` | #00CCFF | #0079A8 | `bg-electric text-electric border-electric` | Electric Cyan, the logo's second chevron. Focus outline on every control, selection, the current-page underline in dark mode, signal text, and the route on a map (the line and the arrow driving it). As text it reads on `color-trench` and `color-hull` in both modes (4.88:1 light); on `color-abyss` in light mode it is 4.41:1, so use it there only at 24px or larger. |
 | `--color-aqua` | #45D6C5 | #00857A | `bg-aqua text-aqua border-aqua` | Aqua Teal, an ASH brand colour shared with Smart GeoRisk and AIROV. A brand colour only: never a status. Done, approved and healthy are `color-ok`. Text reads on `color-trench` and `color-hull` in both modes (4.53:1 light); in light mode it misses 4.5:1 on `color-abyss` (4.09), so keep it off the page ground there. |
 | `--color-ice` | #EDF3F8 | #0A1A2C | `bg-ice text-ice border-ice` | Near-white in dark mode, deep navy in light: the text and icon colour on `color-abyss`, `color-trench` and `color-hull` (≥14.6:1 in both modes). At low opacity it draws every hairline (7–15%) and tint (3–10%). Secondary text is this at 55–80%. |
 | `--color-abyss` | #06101C | #EFF4F8 | `bg-abyss text-abyss border-abyss` | Page background: night-map navy, between Smart GeoRisk's slate and AIROV's deep ocean, so a map reads at night on the road (a cool paper map in light mode). Also the text colour on light fills: tooltips (on `color-ice`) and the switched-on toggle. |
@@ -790,14 +790,18 @@ A slider for a value on a scale, such as the opacity of the traffic layer on the
 - `.roads-glow`: Light over the city: a Sea Blue haze on the horizon, Signature Blue rising from the street
 - `.roads`, `.roads-live`: The map: its line colour, its accent (the route and the arrow) and the arrow's glow, per mode
 - `.city`: Hairlines stay the same width at any panel size; the moving parts get theirs from login.js, in screen pixels
-- `.river`, `.bank`, `.pond`: Water: the river and its banks, and the pond
+- `.river`, `.bank`, `.channel`, `.ripple`, `.pond`: Water: the river and its banks, and the pond
 - `.park`, `.dot`, `.park-path`: The park: a fine dot screen, with its paths dashed
-- `.foot`: Building footprints, the faintest layer
+- `.land`, `.green`, `.glow`: The ground: a faint tint on some districts, garden squares, and the light of the main roads on it
+- `.contour`, `.tree`, `.tree-far`: The hill: contour lines raised off the ground. Trees: dots, larger near you
+- `.wall`, `.roof`, `.lit`, `.roof-line`, `.pitch`, `.station`: Buildings with height: walls in shade, roofs catching the light, lit floors on the towers. Landmarks share them
 - `.minor`, `.road`, `.deck`, `.lane`: Streets by class: hairlines for minor streets; the arterials with their width, filled with the ground so they cross the water as bridges, with a dashed centre line near you
+- `.zebra`: Zebra crossings where main roads meet
 - `.rail`, `.rail-ties`, `.truss`: The railway: rails and ties, and a truss over the river
 - `.express`, `.median`, `.pylon`, `.cable`: The expressway, over everything, with its median, and the pylons and cables of its bridge
 - `.traffic`: Traffic: small lights on the arterials and the expressway, in the neutral line colour; login.js sets size and fade by distance
-- `.route`, `.here`, `.here-ring`, `.pin`, `.pin-hole`, `.eta`, `.trail`, `.trail-grad`, `.arrow`, `.arrow-halo`, `.ping`: A route (login.js): the line, the start dot and its pulse, the pin, the time and distance, the arrow and its trail, the ping
+- `.train`: The train, on the railway
+- `.route`, `.here`, `.here-ring`, `.pin`, `.pin-down`, `.eta`, `.trail`, `.trail-grad`, `.arrow`, `.arrow-halo`, `.ping`: A route (login.js): the line, the start dot and its pulse, the symbol, the time and distance, the arrow and its trail, the ping
 
 ## Dark and light mode
 

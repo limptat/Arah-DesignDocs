@@ -18,7 +18,7 @@ COLORS = [
     ("color-sea", "#026be3", "#026be3",
      "Sea Blue, the ARAH wordmark and the logo's first chevron. Fills of primary buttons (white label, 4.98:1), avatars, selected seats and the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill; the river and the horizon haze on the login map. Not text in dark mode (3.6:1 on `color-trench`)."),
     ("color-electric", "#00ccff", "#0079a8",
-     "Electric Cyan, the logo's second chevron. Focus outline on every control, selection, the current-page underline in dark mode, signal text, and the route on a map (the line, the pin, the arrow driving it). As text it reads on `color-trench` and `color-hull` in both modes (4.88:1 light); on `color-abyss` in light mode it is 4.41:1, so use it there only at 24px or larger."),
+     "Electric Cyan, the logo's second chevron. Focus outline on every control, selection, the current-page underline in dark mode, signal text, and the route on a map (the line and the arrow driving it). As text it reads on `color-trench` and `color-hull` in both modes (4.88:1 light); on `color-abyss` in light mode it is 4.41:1, so use it there only at 24px or larger."),
     ("color-aqua", "#45d6c5", "#00857a",
      "Aqua Teal, an ASH brand colour shared with Smart GeoRisk and AIROV. A brand colour only: never a status. Done, approved and healthy are `color-ok`. Text reads on `color-trench` and `color-hull` in both modes (4.53:1 light); in light mode it misses 4.5:1 on `color-abyss` (4.09), so keep it off the page ground there."),
     ("color-ice", "#edf3f8", "#0a1a2c",
@@ -104,7 +104,7 @@ TYPE_GROUPS = [
            "Login hero headline only, at font-stretch 125%, in two lines. Fluid in the app: clamp(2.2275rem, 4.6656vw, 4.05rem); 4.05rem is its largest size.", ls="-0.025em"),
         st("type-page-title", "2rem", 1.25, 600, "No trips yet",
            "The one headline of a page or empty state, at font-stretch 112%.", ls="-0.01em"),
-        st("type-brand-title", "1.8rem", 1.25, 600, "ARAH Platform",
+        st("type-brand-title", "1.8rem", 1.25, 600, "ARAH",
            "Product name at the top of the entry panel on the login page, at font-stretch 112%.", ls="-0.01em"),
     ]},
     {"name": "Headings", "family": "sans", "styles": [
