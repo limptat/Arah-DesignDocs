@@ -131,7 +131,7 @@ site_comp_css = site_comp_css.replace('url("../img/', 'url("img/')
 # The page loads platform's classes next to its own (docs.css). A platform class with the same name as one of the page's
 # own would restyle the page (platform's 12px legend .swatch once squashed the colour cards), so the build says so.
 SHARED_OK = {"btn", "dialog", "mode-switch", "mode-switching", "tab", "sr-only",   # platform's, adjusted on purpose by docs.css
-             "minor", "avenue", "express", "express-core", "river", "park", "dot", "city", "route"}   # the city: .roads ... in platform,
+             "minor", "express", "river", "bank", "park", "pond", "park-path", "foot", "bulb", "road", "deck", "lane", "rail", "rail-ties", "truss", "median", "cable", "pylon", "dot", "city", "route"}   # the city: .roads ... in platform,
                                                                                          # .hero-roads ... here, so they never clash
 _cls = lambda t: set(re.findall(r"(?<![\w\\-])\.([a-zA-Z][\w-]*)", re.sub(r"/\*.*?\*/", "", t, flags=re.S)))
 for _c in sorted((_cls((HERE / "docs.css").read_text()) & _cls(site_comp_css)) - SHARED_OK):
@@ -381,7 +381,7 @@ readme = (DS / "README.md").read_text()
 rest = readme[readme.index("## "):]
 LEAD = "ARAH is ASH's road navigation platform: route planning and turn-by-turn navigation with live traffic, every trip followed on one map, and arrival times people can trust."
 FACTS = [("Name", "ARAH, from the Malay word for direction"), ("Tagline", "Every turn, made clear"),
-         ("Look", "The city at night: a street map in a gentle navigation tilt, quiet and exact, with the route in Electric Cyan and the logo's chevron as the arrow that drives it"),
+         ("Look", "The city at night: a street map seen from above, quiet and exact, with the route in Electric Cyan and a solid navigation arrow driving it"),
          ("Personality", "Clear, precise, calm, dependable, quick"),
          ("Modes", "Dark by default, for driving at night, with a light mode for daylight and printed trip sheets")]
 FACTS_HTML = '<dl class="facts">' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in FACTS) + "</dl>"
@@ -396,7 +396,7 @@ if _chart:
     _inner = re.sub(r"\n\s*", "", re.sub(r'<!--.*?-->', "", _chart.group(1), flags=re.S))
     for a, b in (("roads-dots", "cover-dots"), ("roads-fade", "cover-fade"), ("roads-fog", "cover-fog")):
         _inner = _inner.replace(a, b)
-    cover_svg = f'<svg class="cover-roads" viewBox="0 280 1000 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">{_inner}</svg>'
+    cover_svg = f'<svg class="cover-roads" viewBox="0 130 1000 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">{_inner}</svg>'
     HERO = ("hero-art hero-roads", '<div class="hero-glow"></div><div class="hero-scrim"></div>')
 else:
     print("NOTE  platform/login.html has no city (svg.roads): the cover falls back to source/components/Cover")
@@ -663,7 +663,7 @@ AI_RULES = f"""- Build screens from ARAH's component classes: {COMP_CLASSES}. Us
 - Dark mode is the default. Light mode swaps the same tokens under `data-color-mode="light"` on `<html>`, so never write a separate light colour into a component. Load `js/color-mode.js` in the `<head>`, before the stylesheet. Put `data-color-mode="dark"` on an area that must stay dark, such as video.
 - State lives in attributes, and the styles follow them: `aria-checked` on switches, `aria-selected` on tabs, `aria-current="page"` on nav links, `aria-pressed` on toggle buttons, `aria-invalid` on fields, and `disabled`. Bind your framework's state to these attributes.
 - One primary button (`btn-primary`) per view. `btn-danger` is only for stop and delete, behind a confirmation dialog.
-- On a map, the route (its line, the pin, the arrow driving it) is `color-electric` (`#026BE3` by day); streets are `color-ice` hairlines at low opacity, avenues a step brighter; water is `color-sea` at low opacity. A status on the map still uses the system colours, with its word.
+- On a map, the route (its line, the pin, the arrow driving it) is `color-electric` (`#026BE3` by day); streets are `color-ice` hairlines at low opacity, main roads drawn with their width and a step brighter; water is `color-sea` at low opacity. A status on the map still uses the system colours, with its word.
 - Icon-only buttons need an `aria-label` and a `data-tip` tooltip with the same words. Keep the visible focus outline on everything interactive.
 - Icons come from Lucide (lucide.dev, ISC License): inline SVG line icons on a 24px grid, 2px stroke, `stroke="currentColor"`. Take any new icon from Lucide, so it matches.
 - Write the product name in capitals, as the wordmark does: ARAH. Don't add “AI”. The full name is ARAH Platform."""

@@ -4,7 +4,7 @@ ARAH is ASH's road navigation platform: route planning and turn-by-turn navigati
 
 - **Name:** ARAH, from the Malay word for direction
 - **Tagline:** Every turn, made clear
-- **Look:** The city at night: a street map in a gentle navigation tilt, quiet and exact, with the route in Electric Cyan and the logo's chevron as the arrow that drives it
+- **Look:** The city at night: a street map seen from above, quiet and exact, with the route in Electric Cyan and a solid navigation arrow driving it
 - **Personality:** Clear, precise, calm, dependable, quick
 - **Modes:** Dark by default, for driving at night, with a light mode for daylight and printed trip sheets
 
@@ -20,7 +20,7 @@ ARAH is ASH's road navigation platform: route planning and turn-by-turn navigati
 - `color-electric` is for focus, selection, signal and the route on a map: its line, the pin and the arrow driving it.
 - **System colours are not brand colours.** Status uses only the four system colours: `color-ok` (green: done, valid, approved), `color-warn` (amber: needs attention, waiting), `color-alert` (red: blocked, missing, errors, destructive) and `color-info` (indigo: information, in review), plus grey for not started and a hatched fill for unknown. The brand colours (Signature Blue, Sea Blue, Electric Cyan, Aqua Teal) never show a status.
 - Solid state marks (`.state-done`, `.state-attention`, `.state-blocked`) use the brighter `color-*-mark` fills with a `color-on-mark` icon; the amber mark always takes an ink icon, never white.
-- **On a map**: the route is `color-electric` (Sea Blue by day); streets are `color-ice` hairlines at low opacity (minor streets 13%, avenues 33%), the expressway a double line, water `color-sea` at low opacity, parks a fine dot screen, and labels are mono with a halo in the page colour. Traffic is small lights in the line colour. A status on the map still uses the system colours, with its word.
+- **On a map**: the route is `color-electric` (Sea Blue by day); streets are `color-ice` hairlines at low opacity (minor streets 16%, main roads 34% and drawn with their width), the expressway brighter (50%), bridges the brightest (62%), water `color-sea` at low opacity, parks a fine dot screen, and labels are mono with a halo in the page colour. Traffic is small lights in the line colour. A status on the map still uses the system colours, with its word.
 - Status pills put the status colour on a 10% tint of itself with a 30% border (`.pill-live`, `.pill-warn`, `.pill-alert`, `.pill-info`).
 - `color-signature` (ASH Signature Blue) carries the brand in large moments, such as the light rising from the street on the login page, and is the map's line colour by day. It is too dark for text in dark mode.
 - Live dots in light mode are `color-ok-mark` (`#16A34A`), a brighter green than text-safe `color-ok`: they are marks, not text (3.30:1 on white).
@@ -66,7 +66,7 @@ ARAH is ASH's road navigation platform: route planning and turn-by-turn navigati
 ## Logo
 
 - Use the files on this page; never redraw or recolour them yourself. On white and light grounds use the colour logo `arah-logo` (the up chevron in Sea Blue and the down chevron in Electric Cyan, beside *ARAH* in Sea Blue); on Signature Blue and dark grounds the reversed one, `arah-logo-reversed` (the up chevron and the wordmark in near-white, the down chevron in Electric Cyan).
-- The two chevrons read as a route that turns, up then down: direction, which is what the name means. On the login map the arrow that drives each route is drawn as the up chevron.
+- The two chevrons read as a route that turns, up then down: direction, which is what the name means. The arrow that drives a route on a map is solid, with the chevron's notch, and lies on the road.
 - Use the one-colour logos only where colour isn't possible: `arah-logo-black` on light grounds, `arah-logo-white` on dark grounds and photos.
 - For app icons, profile pictures and avatars, use the `arah-icon` files: the symbol alone on a transparent square, in colour, reversed, black or white. Don't add a circle or rounded corners; the app store, the OS or the avatar slot applies its own shape.
 - Every file comes as SVG (for screens and code) and PNG (for documents, slides and places that don't take SVG).

@@ -13,7 +13,7 @@ This file is for Claude and other AI coding tools: everything in ARAH Design Doc
 - Dark mode is the default. Light mode swaps the same tokens under `data-color-mode="light"` on `<html>`, so never write a separate light colour into a component. Load `js/color-mode.js` in the `<head>`, before the stylesheet. Put `data-color-mode="dark"` on an area that must stay dark, such as video.
 - State lives in attributes, and the styles follow them: `aria-checked` on switches, `aria-selected` on tabs, `aria-current="page"` on nav links, `aria-pressed` on toggle buttons, `aria-invalid` on fields, and `disabled`. Bind your framework's state to these attributes.
 - One primary button (`btn-primary`) per view. `btn-danger` is only for stop and delete, behind a confirmation dialog.
-- On a map, the route (its line, the pin, the arrow driving it) is `color-electric` (`#026BE3` by day); streets are `color-ice` hairlines at low opacity, avenues a step brighter; water is `color-sea` at low opacity. A status on the map still uses the system colours, with its word.
+- On a map, the route (its line, the pin, the arrow driving it) is `color-electric` (`#026BE3` by day); streets are `color-ice` hairlines at low opacity, main roads drawn with their width and a step brighter; water is `color-sea` at low opacity. A status on the map still uses the system colours, with its word.
 - Icon-only buttons need an `aria-label` and a `data-tip` tooltip with the same words. Keep the visible focus outline on everything interactive.
 - Icons come from Lucide (lucide.dev, ISC License): inline SVG line icons on a 24px grid, 2px stroke, `stroke="currentColor"`. Take any new icon from Lucide, so it matches.
 - Write the product name in capitals, as the wordmark does: ARAH. Don't add “AI”. The full name is ARAH Platform.
@@ -29,7 +29,7 @@ This file is for Claude and other AI coding tools: everything in ARAH Design Doc
 
 - **Name:** ARAH, from the Malay word for direction
 - **Tagline:** Every turn, made clear
-- **Look:** The city at night: a street map in a gentle navigation tilt, quiet and exact, with the route in Electric Cyan and the logo's chevron as the arrow that drives it
+- **Look:** The city at night: a street map seen from above, quiet and exact, with the route in Electric Cyan and a solid navigation arrow driving it
 - **Personality:** Clear, precise, calm, dependable, quick
 - **Modes:** Dark by default, for driving at night, with a light mode for daylight and printed trip sheets
 
@@ -47,7 +47,7 @@ This file is for Claude and other AI coding tools: everything in ARAH Design Doc
 - `color-electric` is for focus, selection, signal and the route on a map: its line, the pin and the arrow driving it.
 - **System colours are not brand colours.** Status uses only the four system colours: `color-ok` (green: done, valid, approved), `color-warn` (amber: needs attention, waiting), `color-alert` (red: blocked, missing, errors, destructive) and `color-info` (indigo: information, in review), plus grey for not started and a hatched fill for unknown. The brand colours (Signature Blue, Sea Blue, Electric Cyan, Aqua Teal) never show a status.
 - Solid state marks (`.state-done`, `.state-attention`, `.state-blocked`) use the brighter `color-*-mark` fills with a `color-on-mark` icon; the amber mark always takes an ink icon, never white.
-- **On a map**: the route is `color-electric` (Sea Blue by day); streets are `color-ice` hairlines at low opacity (minor streets 13%, avenues 33%), the expressway a double line, water `color-sea` at low opacity, parks a fine dot screen, and labels are mono with a halo in the page colour. Traffic is small lights in the line colour. A status on the map still uses the system colours, with its word.
+- **On a map**: the route is `color-electric` (Sea Blue by day); streets are `color-ice` hairlines at low opacity (minor streets 16%, main roads 34% and drawn with their width), the expressway brighter (50%), bridges the brightest (62%), water `color-sea` at low opacity, parks a fine dot screen, and labels are mono with a halo in the page colour. Traffic is small lights in the line colour. A status on the map still uses the system colours, with its word.
 - Status pills put the status colour on a 10% tint of itself with a 30% border (`.pill-live`, `.pill-warn`, `.pill-alert`, `.pill-info`).
 - `color-signature` (ASH Signature Blue) carries the brand in large moments, such as the light rising from the street on the login page, and is the map's line colour by day. It is too dark for text in dark mode.
 - Live dots in light mode are `color-ok-mark` (`#16A34A`), a brighter green than text-safe `color-ok`: they are marks, not text (3.30:1 on white).
@@ -93,7 +93,7 @@ This file is for Claude and other AI coding tools: everything in ARAH Design Doc
 ### Logo
 
 - Use the files in `img/`; never redraw or recolour them yourself. On white and light grounds use the colour logo `arah-logo` (the up chevron in Sea Blue and the down chevron in Electric Cyan, beside *ARAH* in Sea Blue); on Signature Blue and dark grounds the reversed one, `arah-logo-reversed` (the up chevron and the wordmark in near-white, the down chevron in Electric Cyan).
-- The two chevrons read as a route that turns, up then down: direction, which is what the name means. On the login map the arrow that drives each route is drawn as the up chevron.
+- The two chevrons read as a route that turns, up then down: direction, which is what the name means. The arrow that drives a route on a map is solid, with the chevron's notch, and lies on the road.
 - Use the one-colour logos only where colour isn't possible: `arah-logo-black` on light grounds, `arah-logo-white` on dark grounds and photos.
 - For app icons, profile pictures and avatars, use the `arah-icon` files: the symbol alone on a transparent square, in colour, reversed, black or white. Don't add a circle or rounded corners; the app store, the OS or the avatar slot applies its own shape.
 - Every file comes as SVG (for screens and code) and PNG (for documents, slides and places that don't take SVG).
@@ -789,11 +789,16 @@ A slider for a value on a scale, such as the opacity of the traffic layer on the
 - `.roads-panel`: The panel: the page ground, a little deeper at night so the map and the entry panel part clearly
 - `.roads-glow`: Light over the city: a Sea Blue haze on the horizon, Signature Blue rising from the street
 - `.roads`, `.roads-live`: The map: its line colour, its accent (the route and the arrow) and the arrow's glow, per mode
-- `.minor`, `.avenue`, `.express`, `.express-core`: Hairlines stay the same width at any panel size; the moving parts get theirs from login.js, in screen pixels
-- `.river`, `.park`, `.dot`: The river and the parks
-- `.city`: The map draws in from the street to the horizon on load
-- `.traffic`: Traffic: small lights on the avenues and the expressway, in the neutral line colour; login.js sets size and fade by distance
-- `.route`, `.here`, `.here-ring`, `.pin`, `.pin-hole`, `.eta`, `.trail`, `.trail-grad`, `.arrow`, `.ping`: A route (login.js): the line, the start dot and its pulse, the pin, the time and distance, the arrow and its trail, the ping
+- `.city`: Hairlines stay the same width at any panel size; the moving parts get theirs from login.js, in screen pixels
+- `.river`, `.bank`, `.pond`: Water: the river and its banks, and the pond
+- `.park`, `.dot`, `.park-path`: The park: a fine dot screen, with its paths dashed
+- `.foot`: Building footprints, the faintest layer
+- `.minor`, `.bulb`, `.road`, `.deck`, `.lane`: Streets by class: hairlines for minor streets and cul-de-sacs; the arterials with their width, filled with the ground so they cross the water as bridges, with a dashed centre line near you
+- `.rail`, `.rail-ties`, `.truss`: The railway: rails and ties, and a truss over the river
+- `.express`, `.median`, `.pylon`, `.cable`: The expressway, over everything, with its median, and the pylons and cables of its bridge
+- `.traffic`: Traffic: small lights on the arterials and the expressway, in the neutral line colour; login.js sets size and fade by distance
+- `.route`, `.here`, `.here-ring`, `.pin`, `.pin-hole`, `.eta`, `.trail`, `.trail-grad`, `.arrow`, `.arrow-halo`, `.ping`: A route (login.js): the line, the start dot and its pulse, the pin, the time and distance, the arrow and its trail, the ping
+- `.bldg`, `.bldg-win`, `.bldg-dest`: Buildings that rise at the destination on arrival (login.js): outlines in the line colour, the destination in the route colour
 
 ## Dark and light mode
 

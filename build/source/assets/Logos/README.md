@@ -14,4 +14,4 @@ The colour files are platform's own (`assets/img`); `build_logos.py` makes the o
 - `arah-symbol-reversed.svg`: the symbol for dark grounds.
 - `favicon.svg`: the colour symbol on a transparent square, for browser tabs.
 
-On the login page the logo is 48px tall (40px on phones). Use the files as they are: don't stretch, recolour, outline or add effects. On the login map the arrow that drives each route is drawn as the up chevron, so the brand drives the route.
+On the login page the logo is 48px tall (40px on phones). Use the files as they are: don't stretch, recolour, outline or add effects. The navigation arrow on the login map borrows the chevron's notch; it is not the logo.

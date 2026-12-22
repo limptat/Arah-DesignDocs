@@ -231,14 +231,30 @@ table.files .file-link code { white-space: nowrap; overflow-wrap: normal; word-b
 .hero-roads { --hero-bg: #040C17; --hero-line: var(--color-ice); isolation: isolate; min-height: 270px; background: var(--hero-bg); }
 [data-color-mode="light"] .hero-roads { --hero-bg: var(--color-abyss); --hero-line: #00338F; }
 .hero-roads .cover-roads { position: absolute; inset: 0; z-index: -2; grid-column: 1 / -1; grid-row: 1 / -1; width: 100%; height: 100%; aspect-ratio: auto; }
-.hero-roads .cover-roads path { vector-effect: non-scaling-stroke; fill: none; stroke-linejoin: round; stroke-linecap: round; }
-.hero-roads .minor { stroke: var(--hero-line); stroke-opacity: .13; stroke-width: .8px; }
-.hero-roads .avenue { stroke: var(--hero-line); stroke-opacity: .33; stroke-width: 1.1px; }
-.hero-roads .express { stroke: var(--hero-line); stroke-opacity: .42; stroke-width: 3.4px; }
-.hero-roads .express-core { stroke: var(--hero-bg); stroke-width: 1.4px; }
-.hero-roads .river { fill: #026BE3; fill-opacity: .16; stroke: none; }
-[data-color-mode="light"] .hero-roads .river { fill-opacity: .1; }
-.hero-roads .park { fill: url(#cover-dots); stroke: none; }
+.hero-roads :where(.city path) { vector-effect: non-scaling-stroke; fill: none; stroke: var(--hero-line); stroke-linejoin: round; stroke-linecap: round; stroke-width: 0; }
+.hero-roads .river { fill: #026BE3; fill-opacity: 0.16; }
+.hero-roads .bank { stroke: #026BE3; stroke-opacity: 0.5; stroke-width: 0.8; }
+.hero-roads .pond { fill: #026BE3; fill-opacity: 0.2; }
+[data-color-mode="light"] .hero-roads .river { fill-opacity: 0.1; }
+[data-color-mode="light"] .hero-roads .pond { fill-opacity: 0.12; }
+.hero-roads .park { fill: url(#cover-dots); }
+.hero-roads .park-path { stroke-opacity: 0.2; stroke-width: 0.7; stroke-dasharray: 2 3; }
+.hero-roads .foot { fill: var(--hero-line); fill-opacity: 0.045; stroke-opacity: 0.1; stroke-width: 0.5; }
+[data-color-mode="light"] .hero-roads .foot { fill-opacity: 0.04; stroke-opacity: 0.09; }
+.hero-roads :is(.minor, .bulb) { stroke-opacity: 0.16; stroke-width: 0.8; }
+.hero-roads .road { fill: var(--hero-bg); stroke-opacity: 0.34; stroke-width: 0.9; }
+.hero-roads .deck { fill: var(--hero-bg); stroke-opacity: 0.62; stroke-width: 1.1; }
+.hero-roads .lane { stroke-opacity: 0.16; stroke-width: 0.7; stroke-dasharray: 3 4; }
+[data-color-mode="light"] .hero-roads :is(.minor, .bulb) { stroke-opacity: 0.15; }
+[data-color-mode="light"] .hero-roads .road { stroke-opacity: 0.28; }
+.hero-roads .rail { stroke-opacity: 0.3; stroke-width: 0.8; }
+.hero-roads .rail-ties { stroke-opacity: 0.22; stroke-width: 3; stroke-linecap: butt; stroke-dasharray: 0.8 3; }
+.hero-roads .truss { stroke-opacity: 0.45; stroke-width: 0.7; }
+.hero-roads .express { fill: var(--hero-bg); stroke-opacity: 0.5; stroke-width: 1; }
+.hero-roads .median { stroke-opacity: 0.28; stroke-width: 0.7; }
+.hero-roads .pylon { stroke-opacity: 0.75; stroke-width: 1.6; }
+.hero-roads .cable { stroke-opacity: 0.32; stroke-width: 0.5; }
+[data-color-mode="light"] .hero-roads .express { stroke-opacity: 0.42; }
 .hero-roads .dot { fill: var(--hero-line); fill-opacity: .24; }
 .hero-glow, .hero-scrim { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .hero-glow { background: radial-gradient(60% 70% at 62% 0%, rgb(2 107 227 / .22), transparent 70%); }
