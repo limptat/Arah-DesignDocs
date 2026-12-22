@@ -3469,6 +3469,19 @@
     animation: none;
   }
 }
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea {
+    font-size: 1rem;
+  }
+  .link, .toggle, .switch, .tap {
+    position: relative;
+  }
+  .link::before, .toggle::before, .switch::before, .tap::before {
+    content: "";
+    position: absolute;
+    inset: -0.5rem -0.375rem;
+  }
+}
 @property --tw-rotate-x {
   syntax: "*";
   inherits: false;
@@ -3907,7 +3920,7 @@ main { min-width: 0; outline: none; }
 .hl .p, .hl .o, .hl .ow { color: color-mix(in oklab, var(--color-ice) 62%, transparent); }
 
 /* Tables */
-.table-wrap { overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--color-trench); }
+.table-wrap { position: relative; overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--color-trench); }
 .table-wrap table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
 .table-wrap th, .table-wrap td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; color: var(--muted); }
 .table-wrap th { color: var(--color-ice); font-weight: 400; }
@@ -4140,6 +4153,11 @@ table.files .file-link code { white-space: nowrap; overflow-wrap: normal; word-b
   .doc { padding-top: 28px; }
 }
 
+/* The narrowest phones (320 px): a long button wraps, and a component wider than its preview scrolls inside it */
+@media (max-width: 24rem) {
+  main .btn[data-kit] { flex-shrink: 1; height: auto; min-height: 2.5rem; padding-block: .5rem; white-space: normal; }
+  .ex-preview { overflow-x: auto; }
+}
 
 </style>
 </head>
@@ -8883,6 +8901,14 @@ One primary action: New trip. Add it to the main navigation first.</code></pre><
 <span class="p">@</span><span class="k">media</span><span class="w"> </span><span class="o">(</span><span class="nt">max-width</span><span class="o">:</span><span class="w"> </span><span class="nt">1023</span><span class="p">.</span><span class="nc">98px</span><span class="o">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">.</span><span class="nc">roads-live</span><span class="w"> </span><span class="p">.</span><span class="nc">eta</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
 <span class="p">@</span><span class="k">media</span><span class="w"> </span><span class="o">(</span><span class="nt">prefers-reduced-motion</span><span class="o">:</span><span class="w"> </span><span class="nt">reduce</span><span class="o">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="p">.</span><span class="nc">roads</span><span class="w"> </span><span class="p">.</span><span class="nc">city</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">animation</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c">/* Touch screens (phones, tablets, touch laptops). Text fields are 16px, or Safari on iPhone and iPad zooms the page in</span>
+<span class="c">   when one is tapped. Small text links, switches and anything marked .tap keep their look but take a finger-sized tap. */</span>
+<span class="p">@</span><span class="k">media</span><span class="w"> </span><span class="o">(</span><span class="nt">pointer</span><span class="o">:</span><span class="w"> </span><span class="nt">coarse</span><span class="o">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">input</span><span class="p">:</span><span class="nd">not</span><span class="o">([</span><span class="nt">type</span><span class="o">=</span><span class="s2">"checkbox"</span><span class="o">],</span><span class="w"> </span><span class="o">[</span><span class="nt">type</span><span class="o">=</span><span class="s2">"radio"</span><span class="o">],</span><span class="w"> </span><span class="o">[</span><span class="nt">type</span><span class="o">=</span><span class="s2">"range"</span><span class="o">]),</span><span class="w"> </span><span class="nt">select</span><span class="o">,</span><span class="w"> </span><span class="nt">textarea</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">rem</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">link</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">toggle</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">switch</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">tap</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">position</span><span class="p">:</span><span class="w"> </span><span class="kc">relative</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">link</span><span class="p">::</span><span class="nd">before</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">toggle</span><span class="p">::</span><span class="nd">before</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">switch</span><span class="p">::</span><span class="nd">before</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">tap</span><span class="p">::</span><span class="nd">before</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">content</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">;</span><span class="w"> </span><span class="k">position</span><span class="p">:</span><span class="w"> </span><span class="kc">absolute</span><span class="p">;</span><span class="w"> </span><span class="k">inset</span><span class="p">:</span><span class="w"> </span><span class="mf">-0.5</span><span class="kt">rem</span><span class="w"> </span><span class="mf">-0.375</span><span class="kt">rem</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 <span class="p">}</span></code></pre></div></div></section><section class="doc-sec" aria-labelledby="token-files-without-tailwind-arah-css-h"><h2 id="token-files-without-tailwind-arah-css"><a class="anchor" href="#token-files-without-tailwind-arah-css" aria-label="Link to Without Tailwind: arah.css"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></a><span id="token-files-without-tailwind-arah-css-h">Without Tailwind: arah.css</span></h2><p><code>css/arah.css</code>: the same stylesheet compiled by Tailwind into plain CSS, so it needs nothing else. Link it once. Each component page shows its part under <strong>Without Tailwind</strong>.</p><p class="kit-row"><a class="btn btn-secondary btn-sm" href="css/arah.css" download="arah.css" data-download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span>Download arah.css</span></a><a class="btn btn-ghost btn-sm" href="css/arah.css" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Open</span></a></p></section><section class="doc-sec" aria-labelledby="token-files-mode-script-color-mode-js-h"><h2 id="token-files-mode-script-color-mode-js"><a class="anchor" href="#token-files-mode-script-color-mode-js" aria-label="Link to Mode script: color-mode.js"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></a><span id="token-files-mode-script-color-mode-js-h">Mode script: color-mode.js</span></h2><p><code>js/color-mode.js</code>: dark and light mode, the same script ARAH uses. See <a href="#colour-mode">Dark and light mode</a>.</p></section><section class="doc-sec" aria-labelledby="token-files-tokens-only-tokens-css-h"><h2 id="token-files-tokens-only-tokens-css"><a class="anchor" href="#token-files-tokens-only-tokens-css" aria-label="Link to Tokens only: tokens.css"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></a><span id="token-files-tokens-only-tokens-css-h">Tokens only: tokens.css</span></h2><p><code>css/tokens.css</code>: just the CSS variables, dark and light, for a project that wants the colours and sizes but not the components.</p><div class="code-window" data-color-mode="dark"><div class="cw-head"><span class="cw-label">tokens.css</span><div class="cw-actions"><button type="button" class="btn btn-ghost btn-sm btn-icon cw-copy" aria-label="Copy code" data-tip="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button></div></div><div class="cw-pane" role="region" id="cw29-p0" aria-label="tokens.css code"><pre tabindex="0"><code class="hl"><span class="p">:</span><span class="nd">root</span><span class="o">,</span>
 <span class="o">[</span><span class="nt">data-color-mode</span><span class="o">=</span><span class="s2">"dark"</span><span class="o">]</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nv">--color-signature</span><span class="p">:</span><span class="w"> </span><span class="mh">#00338F</span><span class="p">;</span><span class="w">  </span><span class="c">/* Signature Blue */</span>

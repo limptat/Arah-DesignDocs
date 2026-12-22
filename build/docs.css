@@ -155,7 +155,7 @@ main { min-width: 0; outline: none; }
 .hl .p, .hl .o, .hl .ow { color: color-mix(in oklab, var(--color-ice) 62%, transparent); }
 
 /* Tables */
-.table-wrap { overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--color-trench); }
+.table-wrap { position: relative; overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--color-trench); }
 .table-wrap table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
 .table-wrap th, .table-wrap td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; color: var(--muted); }
 .table-wrap th { color: var(--color-ice); font-weight: 400; }
@@ -388,3 +388,8 @@ table.files .file-link code { white-space: nowrap; overflow-wrap: normal; word-b
   .doc { padding-top: 28px; }
 }
 
+/* The narrowest phones (320 px): a long button wraps, and a component wider than its preview scrolls inside it */
+@media (max-width: 24rem) {
+  main .btn[data-kit] { flex-shrink: 1; height: auto; min-height: 2.5rem; padding-block: .5rem; white-space: normal; }
+  .ex-preview { overflow-x: auto; }
+}
