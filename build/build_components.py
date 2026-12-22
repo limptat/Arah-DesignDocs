@@ -498,7 +498,7 @@ In the app header (and at the top of the login panel). One per screen area; any 
 
 ## The consumer provides
 
-Nothing else: `js/color-mode.js` runs every switch on the page. It sets `data-color-mode` on `<html>`, saves the choice (`arah.colorMode`), updates `aria-pressed` on every switch and the `theme-color` meta. See **Dark and light mode**.
+Nothing else: `js/color-mode.js` runs every switch on the page. It sets `data-color-mode` on `<html>`, saves the choice (`ash-family.colorMode`, shared by the whole ASH family), takes it along with every link, updates `aria-pressed` on every switch and the `theme-color` meta. See **Dark and light mode**.
 
 ## Look
 

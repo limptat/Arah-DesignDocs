@@ -114,6 +114,7 @@ def js_for_ded(js):
         "   canvas, D3 or WebGL drawings; it returns a function that unsubscribes."), "the Angular mapping", re.S)
     return out
 MODE_JS = js_for_ded(MODE_JS_SRC)
+MODE_INLINE = MODE_JS[MODE_JS.index("(() => {"):]   # the docs run the same script, in their <head>
 (OUT / "js").mkdir(exist_ok=True)
 (OUT / "js/color-mode.js").write_text(MODE_JS)
 (OUT / "tailwind").mkdir(exist_ok=True)
@@ -456,13 +457,13 @@ forced_preview = ('<div class="ds-stage"><div class="panel" style="padding:20px"
                   '<p class="mode-note">This panel follows the page.</p><div data-color-mode="dark" class="forced-demo"><span class="pill pill-live"><span class="live-dot"></span>12 on the road</span>'
                   '<span class="mode-note">This map area stays dark in both modes.</span></div></div></div>')
 page("colour-mode", "Foundations", "Dark and light mode", "Dark is the default and the brand's home. Light mode swaps the same tokens, so components never need a light version of their own.", [
-    sec("colour-mode", "How it works", "<ul><li>An attribute on <code>&lt;html&gt;</code> sets the mode: <code>data-color-mode=\"dark\"</code> (default) or <code>\"light\"</code>.</li><li>The colour tokens are redefined under that attribute, so every <code>bg-*</code>, <code>text-*</code> and <code>border-*</code> follows on its own.</li><li>The choice is saved in <code>localStorage</code> under <code>arah.colorMode</code> and kept in step across open tabs. Switching is instant: no transitions while the mode changes.</li><li>Token names describe a role, not a hue: in light mode <code>color-ice</code> is the dark navy text and <code>color-abyss</code> the Ice White page.</li></ul>"),
+    sec("colour-mode", "How it works", "<ul><li>An attribute on <code>&lt;html&gt;</code> sets the mode: <code>data-color-mode=\"dark\"</code> (default) or <code>\"light\"</code>.</li><li>The colour tokens are redefined under that attribute, so every <code>bg-*</code>, <code>text-*</code> and <code>border-*</code> follows on its own.</li><li>The choice stays: on every page, after a reload and in every open tab. It also goes along to the other sites of the family: ASH, its four products and their Design Docs. It is saved in <code>localStorage</code> under <code>ash-family.colorMode</code> (and <code>arah.colorMode</code>), and every link takes it along (<code>page.html#dark</code>), because sites at different addresses don't share storage.</li><li>Switching is instant: no transitions while the mode changes.</li><li>Token names describe a role, not a hue: in light mode <code>color-ice</code> is the dark navy text and <code>color-abyss</code> the Ice White page.</li></ul>"),
     sec("colour-mode", "Keeping an area dark", "<p>Put <code>data-color-mode=\"dark\"</code> on any element to keep it dark inside a light page. A dark basemap can, so its colours stay true. Switch modes to see it.</p>"
         f'<figure class="example"><div class="ex-preview stripes">{forced_preview}</div>{code_window([("HTML", "html", FORCED)])}</figure>'),
     sec("colour-mode", "One-off light tweaks", "<p>With Tailwind, the stylesheet adds a <code>light:</code> variant for the rare change that only light mode needs. It skips anything inside a forced-dark area. Without Tailwind, write the same as a <code>[data-color-mode=\"light\"]</code> selector.</p>" + code_window([("HTML", "html", '<div class="bg-sea/10 light:bg-sea/[0.07]">…</div>')])),
-    sec("colour-mode", "Switching modes", "<p><code>js/color-mode.js</code> is the same script ARAH uses, in plain JavaScript, so it works in any framework. Load it in the <code>&lt;head&gt;</code>, before the stylesheet. It sets the mode before the first paint, wires up every <a href=\"#c-modeswitch\">Mode switch</a> on the page (buttons with <code>data-set-mode</code>), saves the choice, keeps open tabs in step, turns transitions off while the mode changes, and updates the <code>theme-color</code> meta.</p>"
+    sec("colour-mode", "Switching modes", "<p><code>js/color-mode.js</code> is the same script ARAH uses, in plain JavaScript, so it works in any framework. Load it in the <code>&lt;head&gt;</code>, before the stylesheet. It sets the mode before the first paint, wires up every <a href=\"#c-modeswitch\">Mode switch</a> on the page (buttons with <code>data-set-mode</code>), saves the choice, takes it along with every link, keeps open tabs in step, turns transitions off while the mode changes, and updates the <code>theme-color</code> meta.</p>"
         + code_window([("index.html", "html", '<script src="/js/color-mode.js"></script>\n<link rel="stylesheet" href="/styles.css">')])
-        + "<p>From your own code, use <code>ARAH.colorMode</code>: <code>set('light')</code>, <code>toggle()</code>, <code>get()</code>, and <code>subscribe(fn)</code> to redraw canvas drawings when the mode changes.</p>"
+        + "<p>From your own code, use <code>ARAH.colorMode</code>: <code>set('light')</code>, <code>toggle()</code>, <code>get()</code>, and <code>subscribe(fn)</code> to redraw canvas drawings when the mode changes. Links need nothing. When a script opens a page, let it take the mode along: <code>location.href = ARAH.colorMode.carry('home.html')</code>.</p>"
         + code_window([("color-mode.js", "js", MODE_JS)])),
 ])
 
@@ -843,7 +844,7 @@ for n in ORDER:
     comps += f"### {LABEL.get(n, n)}\n\n{demote(rd, 2)}\n\n"
 others = "".join(f'- {", ".join("`." + c + "`" for c in other[k])}: {k}\n' for k in order if k != "—")
 MODE_MD = """- `data-color-mode="dark"` (the default) or `"light"` on `<html>` sets the mode. The colour tokens are redefined under it, so every `bg-*`, `text-*` and `border-*` follows on its own.
-- `js/color-mode.js` sets the mode before the first paint, saves the choice in `localStorage` under `arah.colorMode` and keeps open tabs in step. From your own code: `ARAH.colorMode.set('light')`, `.toggle()`, `.get()`, and `.subscribe(fn)` to redraw canvas drawings when the mode changes.
+- `js/color-mode.js` sets the mode before the first paint, saves the choice in `localStorage` (`ash-family.colorMode`, shared by ASH, its products and their docs, and `arah.colorMode`), keeps open tabs in step and adds the mode to every link (`page.html#dark`), so it goes along to sites at another address. From your own code: `ARAH.colorMode.set('light')`, `.toggle()`, `.get()`, and `.subscribe(fn)` to redraw canvas drawings when the mode changes.
 - `data-color-mode="dark"` on any element keeps that area dark inside a light page (a dark basemap, say).
 - With Tailwind, the `light:` variant is for the rare change only light mode needs; it skips anything inside a forced-dark area.
 - Canvas, D3 and WebGL drawings can't read CSS variables: import the palette from `tokens/arah-colors.ts` and redraw when the mode changes."""
@@ -985,12 +986,7 @@ doc = f'''<!DOCTYPE html>
 <link rel="preload" href="fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jetbrains-mono-variable.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-  (function () {{
-    var m = null;
-    try {{ m = localStorage.getItem('arah.colorMode'); }} catch (e) {{}}
-    document.documentElement.dataset.colorMode = m === 'light' ? 'light' : 'dark';
-  }})();
-</script>
+{MODE_INLINE}</script>
 <style>
 {FONT_FACES}
 {tokens_css}

@@ -1,30 +1,11 @@
 {
   const root = document.documentElement;
-  const KEY = 'arah.colorMode';
-  const THEME_COLOR = { dark: '#020A1C', light: '#EAF2F5' };
   const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
 
-  /* ── Colour mode (same attribute and storage key as the ARAH app) ── */
-  const mode = () => (root.dataset.colorMode === 'light' ? 'light' : 'dark');
-  function syncMode() {
-    const m = mode();
-    $$('[data-set-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setMode === m)));
-    const meta = $('meta[name="theme-color"]');
-    if (meta) meta.content = THEME_COLOR[m];
-  }
-  function setMode(m) {
-    if (m === mode()) return;
-    root.classList.add('mode-switching');
-    root.dataset.colorMode = m;
-    try { localStorage.setItem(KEY, m); } catch (e) {}
-    syncMode();
-    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('mode-switching')));
-  }
-  window.addEventListener('storage', (e) => {
-    if (e.key === KEY && e.newValue) { root.dataset.colorMode = e.newValue === 'light' ? 'light' : 'dark'; syncMode(); }
-  });
+  /* ── Colour mode ── js/color-mode.js does all of it: build_docs.py puts that script in the <head> of this page,
+        so the docs keep, carry and switch the mode the same way as every other page of the ASH family. */
 
   /* ── Copy ── */
   const outlet = $('.toast-outlet');
@@ -259,7 +240,7 @@
   document.addEventListener('click', (e) => {
     const t = e.target;
     const b = t.closest('[data-set-mode]');
-    if (b) { setMode(b.dataset.setMode); return; }
+    if (b) return;   // color-mode.js
     if (t.closest('[data-open-search]')) { openSearch(); return; }
     if (t.closest('.menu-btn')) { openNav(); return; }
     if (t.closest('[data-close-nav]')) { closeNav(); menuBtn.focus(); return; }
@@ -337,6 +318,5 @@
   try { savedFw = localStorage.getItem(FW_KEY); } catch (e) {}
   setFramework(savedFw || 'html', false);
 
-  syncMode();
   show(location.hash.slice(1), false);
 }
