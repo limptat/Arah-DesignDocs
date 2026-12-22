@@ -1,0 +1,44 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ARAH</title>
+<!-- Fallback cover, used only when platform/login.html has no city (svg.roads): streets and a route over Signature Blue. -->
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--color-abyss); color: var(--color-ice); font-family: var(--font-sans); overflow: hidden; }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; }
+  .art { position: absolute; top: 0; left: 480px; width: 480px; height: 288px; overflow: hidden; }
+  .art svg { display: block; width: 480px; height: 288px; }
+  .signature { fill: var(--color-signature); }
+  .contour { fill: none; stroke: var(--color-ice); stroke-opacity: 0.22; stroke-width: 1px; }
+  .route { fill: none; stroke: var(--color-electric); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; }
+  .wp { fill: var(--color-abyss); stroke: var(--color-electric); stroke-width: 1.5px; }
+  .words { position: absolute; left: var(--space-6); bottom: var(--space-6); max-width: 440px; }
+  .name { margin: 0; font-size: 76px; line-height: .92; font-weight: 600; letter-spacing: -.025em; font-stretch: 112%; }
+  .tag { margin: 10px 0 0 3px; font-size: 14px; color: var(--color-mist); }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="art">
+    <svg width="480" height="288" viewBox="0 0 480 288">
+      <rect class="signature" width="480" height="288"/>
+      <path class="contour" d="M0 80H480"/>
+      <path class="contour" d="M0 150H480"/>
+      <path class="contour" d="M0 220H480"/>
+      <path class="contour" d="M70 0V288"/>
+      <path class="contour" d="M170 0V288"/>
+      <path class="contour" d="M280 0V288"/>
+      <path class="contour" d="M390 0V288"/>
+      <path class="contour" d="M0 260L480 30"/>
+      <path class="route" d="M70 220H170V150H280V80H390"/>
+      <circle class="wp" cx="70" cy="220" r="4"/>
+      <path class="route" d="M382 88L390 72L398 88" transform="rotate(90 390 80)"/>
+    </svg>
+  </div>
+  <div class="words"><p class="name">ARAH</p><p class="tag">Every turn, made clear</p></div>
+</div>
+</body>
+</html>
