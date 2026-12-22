@@ -267,6 +267,7 @@ table.files .file-link code { white-space: nowrap; overflow-wrap: normal; word-b
 .hero-roads .lane { stroke-opacity: 0.16; stroke-width: 0.7; stroke-dasharray: 3 4; }
 [data-color-mode="light"] .hero-roads .minor { stroke-opacity: 0.15; }
 [data-color-mode="light"] .hero-roads .road { stroke-opacity: 0.28; }
+.hero-roads .crane { stroke-opacity: 0.42; stroke-width: 0.8; }
 .hero-roads .zebra { stroke-opacity: 0.28; stroke-width: 3; stroke-linecap: butt; stroke-dasharray: 1.2 1.3; }
 .hero-roads .rail { stroke-opacity: 0.3; stroke-width: 0.8; }
 .hero-roads .rail-ties { stroke-opacity: 0.22; stroke-width: 3; stroke-linecap: butt; stroke-dasharray: 0.8 3; }

@@ -3179,6 +3179,10 @@
 [data-color-mode="light"] .roads .road {
   stroke-opacity: 0.28;
 }
+.roads .crane {
+  stroke-opacity: 0.42;
+  stroke-width: 0.8;
+}
 .roads .zebra {
   stroke-opacity: 0.28;
   stroke-width: 3;
@@ -3238,6 +3242,44 @@
   fill: none;
   stroke: var(--roads-line);
   stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.roads-live :is(.hull, .deck-side, .deck-top) {
+  stroke: var(--roads-line);
+  stroke-opacity: 0.4;
+  stroke-width: 0.6;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+.roads-live .hull {
+  fill: var(--roads-line);
+  @supports (color: color-mix(in lab, red, red)) {
+    fill: color-mix(in srgb, var(--roads-line) 16%, var(--color-abyss));
+  }
+}
+.roads-live .deck-side {
+  fill: var(--roads-line);
+  @supports (color: color-mix(in lab, red, red)) {
+    fill: color-mix(in srgb, var(--roads-line) 10%, var(--color-abyss));
+  }
+}
+.roads-live .deck-top {
+  fill: var(--roads-line);
+  @supports (color: color-mix(in lab, red, red)) {
+    fill: color-mix(in srgb, var(--roads-line) 24%, var(--color-abyss));
+  }
+}
+[data-color-mode="light"] .roads-live .deck-top {
+  fill: #FBFDFF;
+}
+.roads-live .ferry .hull {
+  fill: #026BE3;
+}
+.roads-live .wake {
+  fill: none;
+  stroke: var(--roads-line);
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
   stroke-linecap: round;
 }
 .roads-live .route {

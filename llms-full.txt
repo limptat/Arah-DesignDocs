@@ -796,11 +796,13 @@ A slider for a value on a scale, such as the opacity of the traffic layer on the
 - `.contour`, `.tree`, `.tree-far`: The hill: contour lines raised off the ground. Trees: dots, larger near you
 - `.wall`, `.roof`, `.lit`, `.roof-line`, `.pitch`, `.station`: Buildings with height: walls in shade, roofs catching the light, lit floors on the towers. Landmarks share them
 - `.minor`, `.road`, `.deck`, `.lane`: Streets by class: hairlines for minor streets; the arterials with their width, filled with the ground so they cross the water as bridges, with a dashed centre line near you
+- `.crane`: The harbour's quay cranes (its bay is .river, its stacks and sheds are .wall and .roof)
 - `.zebra`: Zebra crossings where main roads meet
 - `.rail`, `.rail-ties`, `.truss`: The railway: rails and ties, and a truss over the river
 - `.express`, `.median`, `.pylon`, `.cable`: The expressway, over everything, with its median, and the pylons and cables of its bridge
 - `.traffic`: Traffic: small lights on the arterials and the expressway, in the neutral line colour; login.js sets size and fade by distance
 - `.train`: The train, on the railway
+- `.hull`, `.deck-side`, `.deck-top`, `.ferry`, `.wake`: The harbour: ships and the ferry, built from boxes in map space (login.js), with a wake
 - `.route`, `.here`, `.here-ring`, `.pin`, `.pin-hole`, `.pin-up`, `.pin-down`, `.eta`, `.trail`, `.trail-grad`, `.arrow`, `.arrow-halo`, `.ping`: A route (login.js): the line, the start dot and its pulse, the pin, the time and distance, the arrow and its trail, the ping
 
 ## Dark and light mode

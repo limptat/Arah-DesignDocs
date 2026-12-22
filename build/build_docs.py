@@ -131,7 +131,7 @@ site_comp_css = site_comp_css.replace('url("../img/', 'url("img/')
 # The page loads platform's classes next to its own (docs.css). A platform class with the same name as one of the page's
 # own would restyle the page (platform's 12px legend .swatch once squashed the colour cards), so the build says so.
 SHARED_OK = {"btn", "dialog", "mode-switch", "mode-switching", "tab", "sr-only",   # platform's, adjusted on purpose by docs.css
-             "minor", "express", "river", "bank", "park", "pond", "park-path", "land", "green", "channel", "ripple", "contour", "tree", "tree-far", "glow", "zebra", "wall", "roof", "lit", "roof-line", "pitch", "station", "road", "deck", "lane", "rail", "rail-ties", "truss", "median", "cable", "pylon", "dot", "city", "route"}   # the city: .roads ... in platform,
+             "minor", "express", "river", "bank", "park", "pond", "park-path", "land", "green", "channel", "ripple", "contour", "tree", "tree-far", "glow", "zebra", "wall", "roof", "lit", "crane", "roof-line", "pitch", "station", "road", "deck", "lane", "rail", "rail-ties", "truss", "median", "cable", "pylon", "dot", "city", "route"}   # the city: .roads ... in platform,
                                                                                          # .hero-roads ... here, so they never clash
 _cls = lambda t: set(re.findall(r"(?<![\w\\-])\.([a-zA-Z][\w-]*)", re.sub(r"/\*.*?\*/", "", t, flags=re.S)))
 for _c in sorted((_cls((HERE / "docs.css").read_text()) & _cls(site_comp_css)) - SHARED_OK):
