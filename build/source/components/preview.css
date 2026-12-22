@@ -3006,6 +3006,12 @@
 }
 .roads-panel {
   background-color: var(--color-abyss);
+  container-type: inline-size;
+}
+@media (min-width: 1024px) {
+  .roads-panel > :is(.roads, .roads-live) {
+    top: min(0px, max(100% - 100cqw, -9.6cqw));
+  }
 }
 .roads-glow {
   background: radial-gradient(80% 26% at 55% 0%, rgb(2 107 227 / 0.22), transparent 75%), radial-gradient(90% 50% at 0% 110%, rgb(0 51 143 / 0.3), transparent 70%);
