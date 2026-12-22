@@ -231,6 +231,8 @@ table.files .file-link code { white-space: nowrap; overflow-wrap: normal; word-b
 .hero-roads { --hero-bg: #040C17; --hero-line: var(--color-ice); isolation: isolate; min-height: 270px; background: var(--hero-bg); }
 [data-color-mode="light"] .hero-roads { --hero-bg: var(--color-abyss); --hero-line: #00338F; }
 .hero-roads .cover-roads { position: absolute; inset: 0; z-index: -2; grid-column: 1 / -1; grid-row: 1 / -1; width: 100%; height: 100%; aspect-ratio: auto; }
+/* The cover is a still picture: only the login page's map moves */
+.hero-roads .cover-roads, .hero-roads .cover-roads * { animation: none; transition: none; }
 .hero-roads :where(.city path) { vector-effect: non-scaling-stroke; fill: none; stroke: var(--hero-line); stroke-linejoin: round; stroke-linecap: round; stroke-width: 0; }
 .hero-roads .river { fill: #026BE3; fill-opacity: 0.16; }
 .hero-roads .bank { stroke: #026BE3; stroke-opacity: 0.5; stroke-width: 0.8; }

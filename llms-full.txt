@@ -798,7 +798,6 @@ A slider for a value on a scale, such as the opacity of the traffic layer on the
 - `.express`, `.median`, `.pylon`, `.cable`: The expressway, over everything, with its median, and the pylons and cables of its bridge
 - `.traffic`: Traffic: small lights on the arterials and the expressway, in the neutral line colour; login.js sets size and fade by distance
 - `.route`, `.here`, `.here-ring`, `.pin`, `.pin-hole`, `.eta`, `.trail`, `.trail-grad`, `.arrow`, `.arrow-halo`, `.ping`: A route (login.js): the line, the start dot and its pulse, the pin, the time and distance, the arrow and its trail, the ping
-- `.bldg`, `.bldg-win`, `.bldg-dest`: Buildings that rise at the destination on arrival (login.js): outlines in the line colour, the destination in the route colour
 
 ## Dark and light mode
 

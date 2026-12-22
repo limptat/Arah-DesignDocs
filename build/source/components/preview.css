@@ -3208,33 +3208,6 @@
   stroke: var(--roads-accent);
   opacity: 0;
 }
-.roads-live .bldg {
-  fill: var(--color-abyss);
-  fill-opacity: 0.85;
-  stroke: var(--roads-line);
-  stroke-opacity: 0.55;
-  stroke-width: 1px;
-  vector-effect: non-scaling-stroke;
-  stroke-linejoin: round;
-}
-.roads-live .bldg-win {
-  fill: none;
-  stroke: var(--roads-line);
-  stroke-opacity: 0.3;
-  stroke-width: 1px;
-  vector-effect: non-scaling-stroke;
-  stroke-linecap: round;
-}
-.roads-live .bldg-dest :is(.bldg, .bldg-win) {
-  stroke: var(--roads-accent);
-}
-.roads-live .bldg-dest .bldg {
-  stroke-opacity: 0.9;
-  filter: drop-shadow(0 0 3px var(--roads-glow));
-}
-.roads-live .bldg-dest .bldg-win {
-  stroke-opacity: 0.5;
-}
 @media (max-width: 1023.98px) {
   .roads-live .eta {
     display: none;
