@@ -113,7 +113,7 @@ TYPE_GROUPS = [
         st("type-title", "16px", "24px", 600, "Check the route", "`.panel-title`: panel and step headings."),
     ]},
     {"name": "Text", "family": "sans", "styles": [
-        st("type-lead", "18px", 1.625, 400, "Road navigation and live traffic in one platform.",
+        st("type-lead", "18px", 1.625, 400, "Road navigation and live traffic.",
            "Intro on the login panel, 20px from 640px wide; `color-ice` at 70%."),
         st("type-body-lg", "16px", 1.625, 400, "Route planning · Live navigation",
            "Paragraph under a page title, `color-ice` at 65%."),
