@@ -243,11 +243,11 @@ table.files .file-link code { white-space: nowrap; overflow-wrap: normal; word-b
 .hero-roads .park-path { stroke-opacity: 0.2; stroke-width: 0.7; stroke-dasharray: 2 3; }
 .hero-roads .foot { fill: var(--hero-line); fill-opacity: 0.045; stroke-opacity: 0.1; stroke-width: 0.5; }
 [data-color-mode="light"] .hero-roads .foot { fill-opacity: 0.04; stroke-opacity: 0.09; }
-.hero-roads :is(.minor, .bulb) { stroke-opacity: 0.16; stroke-width: 0.8; }
+.hero-roads .minor { stroke-opacity: 0.16; stroke-width: 0.8; }
 .hero-roads .road { fill: var(--hero-bg); stroke-opacity: 0.34; stroke-width: 0.9; }
 .hero-roads .deck { fill: var(--hero-bg); stroke-opacity: 0.62; stroke-width: 1.1; }
 .hero-roads .lane { stroke-opacity: 0.16; stroke-width: 0.7; stroke-dasharray: 3 4; }
-[data-color-mode="light"] .hero-roads :is(.minor, .bulb) { stroke-opacity: 0.15; }
+[data-color-mode="light"] .hero-roads .minor { stroke-opacity: 0.15; }
 [data-color-mode="light"] .hero-roads .road { stroke-opacity: 0.28; }
 .hero-roads .rail { stroke-opacity: 0.3; stroke-width: 0.8; }
 .hero-roads .rail-ties { stroke-opacity: 0.22; stroke-width: 3; stroke-linecap: butt; stroke-dasharray: 0.8 3; }

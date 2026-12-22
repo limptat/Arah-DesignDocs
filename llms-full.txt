@@ -793,7 +793,7 @@ A slider for a value on a scale, such as the opacity of the traffic layer on the
 - `.river`, `.bank`, `.pond`: Water: the river and its banks, and the pond
 - `.park`, `.dot`, `.park-path`: The park: a fine dot screen, with its paths dashed
 - `.foot`: Building footprints, the faintest layer
-- `.minor`, `.bulb`, `.road`, `.deck`, `.lane`: Streets by class: hairlines for minor streets and cul-de-sacs; the arterials with their width, filled with the ground so they cross the water as bridges, with a dashed centre line near you
+- `.minor`, `.road`, `.deck`, `.lane`: Streets by class: hairlines for minor streets; the arterials with their width, filled with the ground so they cross the water as bridges, with a dashed centre line near you
 - `.rail`, `.rail-ties`, `.truss`: The railway: rails and ties, and a truss over the river
 - `.express`, `.median`, `.pylon`, `.cable`: The expressway, over everything, with its median, and the pylons and cables of its bridge
 - `.traffic`: Traffic: small lights on the arterials and the expressway, in the neutral line colour; login.js sets size and fade by distance

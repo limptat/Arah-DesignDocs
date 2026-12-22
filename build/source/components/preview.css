@@ -3073,7 +3073,7 @@
   fill-opacity: 0.04;
   stroke-opacity: 0.09;
 }
-.roads :is(.minor, .bulb) {
+.roads .minor {
   stroke-opacity: 0.16;
   stroke-width: 0.8;
 }
@@ -3092,7 +3092,7 @@
   stroke-width: 0.7;
   stroke-dasharray: 3 4;
 }
-[data-color-mode="light"] .roads :is(.minor, .bulb) {
+[data-color-mode="light"] .roads .minor {
   stroke-opacity: 0.15;
 }
 [data-color-mode="light"] .roads .road {
