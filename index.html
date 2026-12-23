@@ -3479,16 +3479,16 @@
   }
   .trip-options {
     margin-top: calc(var(--spacing) * 2);
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: calc(var(--spacing) * 6);
   }
   .trip-option {
     display: flex;
     height: calc(var(--spacing) * 9);
     align-items: center;
-    justify-content: space-between;
-    gap: calc(var(--spacing) * 2);
-    padding-inline: calc(var(--spacing) * 2);
+    gap: calc(var(--spacing) * 2.5);
     font-size: 13px;
     --tw-font-weight: var(--font-weight-medium);
     font-weight: var(--font-weight-medium);
@@ -3496,20 +3496,8 @@
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-ice) 80%, transparent);
     }
-  }
-  .trip-option + .trip-option {
-    border-left-style: var(--tw-border-style);
-    border-left-width: 1px;
-    border-color: color-mix(in srgb, #EDF3F8 8%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      border-color: color-mix(in oklab, var(--color-ice) 8%, transparent);
-    }
-    padding-left: calc(var(--spacing) * 3.5);
-    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
-      border-color: color-mix(in srgb, #EDF3F8 12%, transparent);
-      @supports (color: color-mix(in lab, red, red)) {
-        border-color: color-mix(in oklab, var(--color-ice) 12%, transparent);
-      }
+    &:first-child {
+      padding-left: var(--spacing);
     }
   }
   .sheet {
@@ -10939,9 +10927,8 @@ One primary action: New trip. Add it to the main navigation first.</code></pre><
 <span class="w">  </span><span class="p">.</span><span class="nc">trip-join</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">pointer-events-none</span><span class="w"> </span><span class="err">absolute</span><span class="w"> </span><span class="err">left-[19px]</span><span class="w"> </span><span class="err">h-5</span><span class="w"> </span><span class="err">border-l-2</span><span class="w"> </span><span class="err">border-dotted</span><span class="w"> </span><span class="err">border-ice/30</span><span class="p">;</span><span class="w"> </span><span class="k">top</span><span class="p">:</span><span class="w"> </span><span class="nb">calc</span><span class="p">(</span><span class="mf">2.75</span><span class="kt">rem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">0.6</span><span class="kt">rem</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
 
 <span class="w">  </span><span class="c">/* Voice guidance and Avoid tolls, right after the destination */</span>
-<span class="w">  </span><span class="p">.</span><span class="nc">trip-options</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">mt-2</span><span class="w"> </span><span class="err">grid</span><span class="w"> </span><span class="err">grid-cols-2</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-<span class="w">  </span><span class="p">.</span><span class="nc">trip-option</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">flex</span><span class="w"> </span><span class="err">h-9</span><span class="w"> </span><span class="err">items-center</span><span class="w"> </span><span class="err">justify-between</span><span class="w"> </span><span class="err">gap-2</span><span class="w"> </span><span class="err">px-2</span><span class="w"> </span><span class="err">text-[13px]</span><span class="w"> </span><span class="err">font-medium</span><span class="w"> </span><span class="err">text-ice/80</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-<span class="w">  </span><span class="p">.</span><span class="nc">trip-option</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">.</span><span class="nc">trip-option</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">border-l</span><span class="w"> </span><span class="err">border-ice/[0.08]</span><span class="w"> </span><span class="err">pl-3.5</span><span class="w"> </span><span class="n">light</span><span class="p">:</span><span class="k">border</span><span class="o">-</span><span class="n">ice</span><span class="o">/</span><span class="mi">12</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">trip-options</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">mt-2</span><span class="w"> </span><span class="err">flex</span><span class="w"> </span><span class="err">flex-wrap</span><span class="w"> </span><span class="err">items-center</span><span class="w"> </span><span class="err">gap-x-6</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">trip-option</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">flex</span><span class="w"> </span><span class="err">h-9</span><span class="w"> </span><span class="err">items-center</span><span class="w"> </span><span class="err">gap-2.5</span><span class="w"> </span><span class="err">text-[13px]</span><span class="w"> </span><span class="err">font-medium</span><span class="w"> </span><span class="err">text-ice/80</span><span class="w"> </span><span class="n">first</span><span class="p">:</span><span class="n">pl-1</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 
 <span class="w">  </span><span class="c">/* The sheet: head, scrolling body, foot with the main action */</span>
 <span class="w">  </span><span class="p">.</span><span class="nc">sheet</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">@apply</span><span class="w"> </span><span class="err">flex</span><span class="w"> </span><span class="err">min-h-0</span><span class="w"> </span><span class="err">shrink</span><span class="w"> </span><span class="err">flex-col</span><span class="w"> </span><span class="err">overflow-hidden</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>

@@ -2843,16 +2843,16 @@
   }
   .trip-options {
     margin-top: calc(var(--spacing) * 2);
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: calc(var(--spacing) * 6);
   }
   .trip-option {
     display: flex;
     height: calc(var(--spacing) * 9);
     align-items: center;
-    justify-content: space-between;
-    gap: calc(var(--spacing) * 2);
-    padding-inline: calc(var(--spacing) * 2);
+    gap: calc(var(--spacing) * 2.5);
     font-size: 13px;
     --tw-font-weight: var(--font-weight-medium);
     font-weight: var(--font-weight-medium);
@@ -2860,20 +2860,8 @@
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-ice) 80%, transparent);
     }
-  }
-  .trip-option + .trip-option {
-    border-left-style: var(--tw-border-style);
-    border-left-width: 1px;
-    border-color: color-mix(in srgb, #EDF3F8 8%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      border-color: color-mix(in oklab, var(--color-ice) 8%, transparent);
-    }
-    padding-left: calc(var(--spacing) * 3.5);
-    &:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
-      border-color: color-mix(in srgb, #EDF3F8 12%, transparent);
-      @supports (color: color-mix(in lab, red, red)) {
-        border-color: color-mix(in oklab, var(--color-ice) 12%, transparent);
-      }
+    &:first-child {
+      padding-left: var(--spacing);
     }
   }
   .sheet {
