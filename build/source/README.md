@@ -31,6 +31,11 @@ Developers: the **For developers** section has every token as copy-ready Tailwin
 - Weights: 400 for reading, 500 for labels and navigation, 600 for buttons and headings.
 - Headlines tighten slightly (`-0.01em`; `-0.025em` for `type-display`) and use line height 1.25 or less.
 - UI text is 14px (`type-body`); labels and pills 13px; metadata 12px. Paragraphs of explanation take line height 1.625.
+- **One thing leads on every screen.** Rank what is on it before setting sizes, and use three steps:
+  1. What the person came for: the next turn, the time of the chosen route, *Where to?*, and one solid Sea Blue button. The largest text on the screen, weight 600.
+  2. What they compare it with: names, distances, the other routes. 14 to 17px, full-strength text.
+  3. What explains it: kinds, addresses, the label over a group. 13px, `text-ice/65`.
+- In a figure the number is large and its unit steps back: **18** min, **9.5** km (`.amount`, with the unit in `<small>`, never under 13px).
 - A note (information that isn't an action: who does something when it isn't you, when something becomes available, a short hint) starts with **Note:** and stays in the caption size and colour (`.note`; the word *Note:* in `.note-label`, medium weight).
 - Mono values are never truncated silently: wrap keys with `break-all` or truncate with a copy button next to them.
 - Dates always carry the year: *22 Dec 2026, 10:40*, also in an ETA. Times are 24-hour. Durations are short and plain: *8 min*, *1 h 20 min*. Distances in km with one decimal under 100 km.

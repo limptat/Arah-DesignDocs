@@ -64,6 +64,11 @@ This file is for Claude and other AI coding tools: everything in ARAH Design Doc
 - Weights: 400 for reading, 500 for labels and navigation, 600 for buttons and headings.
 - Headlines tighten slightly (`-0.01em`; `-0.025em` for `type-display`) and use line height 1.25 or less.
 - UI text is 14px (`type-body`); labels and pills 13px; metadata 12px. Paragraphs of explanation take line height 1.625.
+- **One thing leads on every screen.** Rank what is on it before setting sizes, and use three steps:
+  1. What the person came for: the next turn, the time of the chosen route, *Where to?*, and one solid Sea Blue button. The largest text on the screen, weight 600.
+  2. What they compare it with: names, distances, the other routes. 14 to 17px, full-strength text.
+  3. What explains it: kinds, addresses, the label over a group. 13px, `text-ice/65`.
+- In a figure the number is large and its unit steps back: **18** min, **9.5** km (`.amount`, with the unit in `<small>`, never under 13px).
 - A note (information that isn't an action: who does something when it isn't you, when something becomes available, a short hint) starts with **Note:** and stays in the caption size and colour (`.note`; the word *Note:* in `.note-label`, medium weight).
 - Mono values are never truncated silently: wrap keys with `break-all` or truncate with a copy button next to them.
 - Dates always carry the year: *22 Dec 2026, 10:40*, also in an ETA. Times are 24-hour. Durations are short and plain: *8 min*, *1 h 20 min*. Distances in km with one decimal under 100 km.
@@ -790,23 +795,29 @@ A slider for a value on a scale, such as the opacity of the traffic layer on the
 - `.badge-dot`: Count badge on an icon button
 - `.empty`, `.empty-icon`: Empty state
 - `.drawer`: Right-hand drawer (the assistant)
+- `.amount`: What stands out, in this order, on every screen: 1 the one thing you came for: Where to?, the time of the chosen route, the next turn, and one blue button 2 what you compare it with: names, the other routes, distances (15–17px, full-strength text) 3 what explains it: kinds, addresses, labels over a group (13px, text-ice/65) Status colours stay on the words and dots they belong to. Solid Sea Blue is for the main action and for what is on.
+- `.link-quiet`: A small text action beside a heading (Clear): there when you look for it, never louder than the heading
 - `.app`: The page: exactly the window, never scrolling
 - `.app-map`: The map, behind everything. A ring shows when it has keyboard focus
 - `.deck`, `.map-foot`, `.map-kind`: On Google Maps its logo and terms stay in view at the foot of the map: what floats there sits above them, and on a phone the map ends where the sheet begins
 - `.map-credit`: The credit OpenStreetMap asks for: always on the map, on every screen and size
 - `.float`: What floats over the map: solid panels, so text never sits on streets
-- `.trip-fields`, `.trip-row`, `.trip-input`, `.trip-dot`, `.trip-dot-to`, `.trip-join`: From and to: two lines joined by the route between them
+- `.trip-fields`, `.trip-row`, `.trip-row-to`, `.trip-input`, `.trip-dot`, `.trip-dot-to`, `.trip-join`: From and to: two lines joined by the route between them. The destination is the larger one: it is what you are asked
 - `.trip-options`, `.trip-option`: Voice guidance and Avoid tolls, right after the destination
-- `.sheet`, `.sheet-body`, `.sheet-foot`, `.sheet-grip`, `.sheet-title`, `.section-title`: The sheet: head, scrolling body, foot with the main action
+- `.sheet`, `.sheet-body`, `.sheet-foot`, `.sheet-grip`, `.sheet-title`, `.sheet-title-sub`: The sheet: head, scrolling body, foot with the main action
+- `.section-title`: A label over a group of rows. Quieter than the names in the rows, which are what you read
 - `.app-tabs`, `.app-tab`: Explore, Saved, Trips
-- `.place-row`, `.is-lit`, `.cat-icon`, `.cat-tile`: A place in a list
-- `.quick`: Home and Work: one tap to a route
-- `.act`, `.act-main`, `.fact`: Actions on a place
-- `.modes`, `.mode`, `.route-card`, `.flow`, `.leave`: Ways to travel, and the routes
+- `.place-row`, `.is-lit`, `.cat-icon`: A place in a list
+- `.cat-tile`: In a list the name leads: the icon keeps its colour, its tile does not
+- `.quick`: Home and Work: one tap to a route. How long it takes is the news, so the time is larger than the name
+- `.act`, `.fact`: Actions with an icon over their name (what to report)
+- `.modes`, `.mode`, `.route-card`, `.flow`, `.leave`: Ways to travel, and the routes. The chosen route is a full card with its time as the largest figure on the screen; the others are two short lines each, so all of them fit under it
 - `.tools`, `.tool-group`, `.tool`, `.popup`, `.base`: Map tools
 - `.wait`: While an answer is on its way: the shape of what comes
 - `.connect-steps`: Connect Google Maps: what shows depends on whether it is on, off, or cannot run here
-- `.you-dot`, `.start-dot`, `.map-pin`, `.pin-body`, `.pin-hole`, `.map-pin-drop`, `.cat-pin`, `.report-pin`, `.no-reports`, `.nav-marker`, `.nav-halo`, `.nav-ring`, `.nav-arrow`: On the map: you, start, destination, places, reports, the arrow
+- `.you-dot`, `.start-dot`, `.map-pin`, `.pin-body`, `.pin-hole`, `.map-pin-drop`, `.cat-pin`: On the map: you, start, destination, places, reports, the arrow
+- `.report-pin`: Lit by its row in the list. It grows by its size, never by scale: the map places a pin with a transform, and scale would move it
+- `.is-far`, `.no-reports`, `.nav-marker`, `.nav-halo`, `.nav-ring`, `.nav-arrow`: With a route on the map, reports away from it step back, so the ones on your way are seen first
 - `.pic`, `.pic-road`, `.pic-green`, `.pic-water`, `.pic-wall`, `.pic-roof`, `.is-me`, `.pic-spot`: A place's picture: the buildings around it, the place itself lit
 - `.drive-haze`: Haze at the horizon, so the far city falls back and the turn stands out
 - `.drive-top`, `.turn`, `.turn-dist`, `.lane`, `.is-on`, `.drive-bar`, `.speed`, `.speed-now`, `.speed-limit`, `.street-now`: Driving. The turn is the largest thing on the screen, then when you arrive. Always dark or brand blue, day or night.
