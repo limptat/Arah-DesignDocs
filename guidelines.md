@@ -53,7 +53,7 @@ ARAH is ASH's road navigation platform: route planning and turn-by-turn navigati
 
 - In dark mode, depth comes from the three grounds and hairlines, not shadows. Panels have a 7% `color-ice` border and no shadow.
 - Only floating layers cast shadows: `shadow-tip`, `shadow-menu`, `shadow-toast`, `shadow-dialog`. In light mode panels get the faint `shadow-panel`.
-- What floats over the live map is solid `color-trench` with a 9% border and `shadow-xl` (`.float`), so text never sits on streets. Small notes on the map, such as the scale, are `color-trench` at 85%.
+- What floats over the live map is solid `color-trench` with a 9% border and `shadow-xl` (`.float`), so text never sits on streets. Small notes on the map, such as the scale, are `color-trench` at 85%. The example map of Cyberjaya is OpenStreetMap data, so its credit, *© OpenStreetMap* (`.map-credit`), stays in view on every screen that shows it, on phones and while driving too.
 - Dialogs dim the page with `color-abyss` at 72% and a 4px blur (light mode: deep navy at 32%).
 - Toasts and the sticky header are slightly translucent (`color-hull` at 95%, `color-abyss` at 85%) with a backdrop blur.
 

@@ -80,7 +80,7 @@ This file is for Claude and other AI coding tools: everything in ARAH Design Doc
 
 - In dark mode, depth comes from the three grounds and hairlines, not shadows. Panels have a 7% `color-ice` border and no shadow.
 - Only floating layers cast shadows: `shadow-tip`, `shadow-menu`, `shadow-toast`, `shadow-dialog`. In light mode panels get the faint `shadow-panel`.
-- What floats over the live map is solid `color-trench` with a 9% border and `shadow-xl` (`.float`), so text never sits on streets. Small notes on the map, such as the scale, are `color-trench` at 85%.
+- What floats over the live map is solid `color-trench` with a 9% border and `shadow-xl` (`.float`), so text never sits on streets. Small notes on the map, such as the scale, are `color-trench` at 85%. The example map of Cyberjaya is OpenStreetMap data, so its credit, *© OpenStreetMap* (`.map-credit`), stays in view on every screen that shows it, on phones and while driving too.
 - Dialogs dim the page with `color-abyss` at 72% and a 4px blur (light mode: deep navy at 32%).
 - Toasts and the sticky header are slightly translucent (`color-hull` at 95%, `color-abyss` at 85%) with a backdrop blur.
 
@@ -793,6 +793,7 @@ A slider for a value on a scale, such as the opacity of the traffic layer on the
 - `.app`: The page: exactly the window, never scrolling
 - `.app-map`: The map, behind everything. A ring shows when it has keyboard focus
 - `.deck`, `.map-foot`, `.map-kind`: On Google Maps its logo and terms stay in view at the foot of the map: what floats there sits above them, and on a phone the map ends where the sheet begins
+- `.map-credit`: The credit OpenStreetMap asks for: always on the map, on every screen and size
 - `.float`: What floats over the map: solid panels, so text never sits on streets
 - `.trip-fields`, `.trip-row`, `.trip-input`, `.trip-dot`, `.trip-dot-to`, `.trip-join`: From and to: two lines joined by the route between them
 - `.trip-options`, `.trip-option`: Voice guidance and Avoid tolls, right after the destination

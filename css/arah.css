@@ -2646,7 +2646,34 @@
       outline-color: var(--color-electric);
     }
   }
-  [data-map-source="google"] .map-kind {
+  .map-credit {
+    border-radius: var(--radius-md);
+    background-color: color-mix(in srgb, #0B1726 85%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-trench) 85%, transparent);
+    }
+    padding-inline: calc(var(--spacing) * 2);
+    padding-block: var(--spacing);
+    outline-offset: 2px;
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-trench);
+      }
+    }
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-ice);
+      }
+    }
+    &:focus-visible {
+      outline-style: var(--tw-outline-style);
+      outline-width: 2px;
+    }
+    &:focus-visible {
+      outline-color: var(--color-electric);
+    }
+  }
+  [data-map-source="google"] :is(.map-kind, .map-credit) {
     display: none;
   }
   .app-map canvas {
@@ -4364,6 +4391,11 @@
       max-height: 70dvh;
     }
     .map-foot {
+      left: 0.625rem;
+      right: auto;
+      bottom: calc(var(--cut, 0px) + 0.5rem);
+    }
+    .map-foot > :not(.map-credit) {
       display: none !important;
     }
     .drive-bar {
@@ -4410,8 +4442,15 @@
   .app[data-view="drive"] .deck > * {
     pointer-events: none;
   }
-  .app[data-view="drive"] :is(.dock, .map-foot, .tools-browse) {
+  .app[data-view="drive"] :is(.dock, .map-foot > :not(.map-credit), .tools-browse) {
     display: none !important;
+  }
+  @media (width < 48rem) {
+    .app[data-view="drive"] .map-foot {
+      left: auto;
+      right: 0.625rem;
+      bottom: calc(var(--foot) + 10.75rem + env(safe-area-inset-bottom));
+    }
   }
   .app:not([data-view="drive"]) .drive {
     display: none;
