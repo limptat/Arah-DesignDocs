@@ -20,7 +20,11 @@ ARAH is ASH's road navigation platform: route planning and turn-by-turn navigati
 - `color-electric` is for focus, selection, signal and the route on a map: its line and the arrow driving it. The destination is a location pin in `color-electric` with the ARAH symbol inside it.
 - **System colours are not brand colours.** Status uses only the four system colours: `color-ok` (green: done, valid, approved), `color-warn` (amber: needs attention, waiting), `color-alert` (red: blocked, missing, errors, destructive) and `color-info` (indigo: information, in review), plus grey for not started and a hatched fill for unknown. The brand colours (Signature Blue, Sea Blue, Electric Cyan, Aqua Teal) never show a status.
 - Solid state marks (`.state-done`, `.state-attention`, `.state-blocked`) use the brighter `color-*-mark` fills with a `color-on-mark` icon; the amber mark always takes an ink icon, never white.
-- **On a map**: the route is `color-electric` (Sea Blue by day); streets are `color-ice` hairlines at low opacity (minor streets 16%, main roads 34% and drawn with their width), the expressway brighter (50%), bridges the brightest (62%), water `color-sea` at low opacity, parks a fine dot screen, and labels are mono with a halo in the page colour. Traffic is small lights in the line colour. A status on the map still uses the system colours, with its word.
+- **On the login page's city** streets are `color-ice` hairlines at low opacity, the expressway and bridges brighter, water `color-sea` at low opacity, and labels carry a halo in the page colour. Traffic is small lights in the line colour.
+- **On the live map** (platform's `home.html`) the route is always the brightest line. It runs from `color-sea` at the start to `color-electric` at the destination, the two chevrons of the logo (by day from `color-signature` to `color-sea`). The ground is night-map navy, streets are slate blue and get brighter with the size of the road, parks a deep green, and buildings stay close to the ground colour. The colours are in `PALETTE` in platform's `map.js`, one set each for night, day and satellite.
+- **Traffic is a status**, so it uses the system colours: `color-ok` clear, `color-warn` slow, `color-alert` jammed, always with the words beside it off the map.
+- **Kinds of places** (petrol, food, parking, EV charging …) have colours of their own to tell them apart on the map. They always come with their icon, and never stand for a status.
+- **While driving**, the next turn is the largest thing on the screen, on `color-signature` in both modes. One message at a time comes under it, and a faster way is offered, never taken without asking.
 - Status pills put the status colour on a 10% tint of itself with a 30% border (`.pill-live`, `.pill-warn`, `.pill-alert`, `.pill-info`).
 - `color-signature` (ASH Signature Blue) carries the brand in large moments, such as the light rising from the street on the login page, and is the map's line colour by day. It is too dark for text in dark mode.
 - Live dots in light mode are `color-ok-mark` (`#16A34A`), a brighter green than text-safe `color-ok`: they are marks, not text (3.30:1 on white).
@@ -49,7 +53,7 @@ ARAH is ASH's road navigation platform: route planning and turn-by-turn navigati
 
 - In dark mode, depth comes from the three grounds and hairlines, not shadows. Panels have a 7% `color-ice` border and no shadow.
 - Only floating layers cast shadows: `shadow-tip`, `shadow-menu`, `shadow-toast`, `shadow-dialog`. In light mode panels get the faint `shadow-panel`.
-- Cards and legends on a map are floating layers: `color-trench` at 85% with a backdrop blur, a 10% border and `shadow-xl`.
+- What floats over the live map is solid `color-trench` with a 9% border and `shadow-xl` (`.float`), so text never sits on streets. Small notes on the map, such as the scale, are `color-trench` at 85%.
 - Dialogs dim the page with `color-abyss` at 72% and a 4px blur (light mode: deep navy at 32%).
 - Toasts and the sticky header are slightly translucent (`color-hull` at 95%, `color-abyss` at 85%) with a backdrop blur.
 
