@@ -10,7 +10,7 @@ This file is for Claude and other AI coding tools: everything in ARAH Design Doc
 - Take every colour from the ARAH tokens: as Tailwind utilities (`bg-abyss`, `bg-trench`, `text-ice/70`, `border-ice/10`, `bg-sea`) or as CSS variables (`var(--color-trench)`). Never use Tailwind's default palette (`blue-500`, `gray-800`) or a hex value of your own.
 - Spacing, sizes and corners use Tailwind's standard scale on a 4px grid, as the tokens list. Controls are 40px tall (`h-10`), 32px in dense toolbars, 48px only for the one main action of an empty state.
 - Archivo (`font-sans`) for everything you read; JetBrains Mono (`font-mono`) for machine values: IDs, keys, coordinates, distances, times, counters.
-- Dark mode is the default. Light mode swaps the same tokens under `data-color-mode="light"` on `<html>`, so never write a separate light colour into a component. Load `js/color-mode.js` in the `<head>`, before the stylesheet. Put `data-color-mode="dark"` on an area that must stay dark, such as video.
+- Light mode is the default. Both modes use the same tokens, swapped under `data-color-mode="light"` or `"dark"` on `<html>`, so never write a separate light or dark colour into a component. Load `js/color-mode.js` in the `<head>`, before the stylesheet. Put `data-color-mode="dark"` on an area that must stay dark, such as video.
 - State lives in attributes, and the styles follow them: `aria-checked` on switches, `aria-selected` on tabs, `aria-current="page"` on nav links, `aria-pressed` on toggle buttons, `aria-invalid` on fields, and `disabled`. Bind your framework's state to these attributes.
 - One primary button (`btn-primary`) per view. `btn-danger` is only for stop and delete, behind a confirmation dialog.
 - On a map, the route (its line and the arrow driving it) is `color-electric` (`#026BE3` by day); streets are `color-ice` hairlines at low opacity, main roads drawn with their width and a step brighter; water is `color-sea` at low opacity. A status on the map still uses the system colours, with its word.
@@ -31,13 +31,13 @@ This file is for Claude and other AI coding tools: everything in ARAH Design Doc
 - **Tagline:** Every turn, made clear
 - **Look:** The city at night: a street map seen from above, quiet and exact, with the route in Electric Cyan and a solid navigation arrow driving it
 - **Personality:** Clear, precise, calm, dependable, quick
-- **Modes:** Dark by default, for driving at night, with a light mode for daylight and printed trip sheets
+- **Modes:** Light by default, for daylight and printed trip sheets, with a dark mode for driving at night
 
 ## Guidelines
 
 ### Colour
 
-- Dark mode is the default and the brand's home. Light mode swaps the same tokens under `data-color-mode="light"` on `<html>`; never write a separate light colour into a component.
+- Light mode is the default; dark mode is for driving at night. Both use the same tokens, swapped under `data-color-mode` on `<html>`; never write a separate light or dark colour into a component.
 - Token names describe a **role**, not a hue: `color-ice` is the text colour (near-white in dark mode, deep navy in light), `color-abyss` is the page (night-map navy in dark, a cool paper map in light).
 - Grounds, from back to front: `color-abyss` page → `color-trench` panels and dialogs → `color-hull` menus, toasts and raised controls.
 - Text is `color-ice`. Secondary text is `color-ice` at reduced opacity: 70% for supporting lines, 60–65% for paragraphs, 50–55% for metadata. In light mode, use 72% or more for anything under 24px so it stays at least 4.5:1.
@@ -48,7 +48,7 @@ This file is for Claude and other AI coding tools: everything in ARAH Design Doc
 - **System colours are not brand colours.** Status uses only the four system colours: `color-ok` (green: done, valid, approved), `color-warn` (amber: needs attention, waiting), `color-alert` (red: blocked, missing, errors, destructive) and `color-info` (indigo: information, in review), plus grey for not started and a hatched fill for unknown. The brand colours (Signature Blue, Sea Blue, Electric Cyan, Aqua Teal) never show a status.
 - Solid state marks (`.state-done`, `.state-attention`, `.state-blocked`) use the brighter `color-*-mark` fills with a `color-on-mark` icon; the amber mark always takes an ink icon, never white.
 - **On the login page's city** streets are `color-ice` hairlines at low opacity, the expressway and bridges brighter, water `color-sea` at low opacity, and labels carry a halo in the page colour. Traffic is small lights in the line colour.
-- **On the live map** (platform's `home.html`) the route is always the brightest line. It runs from `color-sea` at the start to `color-electric` at the destination, the two chevrons of the logo (by day from `color-signature` to `color-sea`). The ground is night-map navy, streets are slate blue and get brighter with the size of the road, parks a deep green, and buildings stay close to the ground colour. The colours are in `PALETTE` in platform's `map.js`, one set each for night, day and satellite.
+- **On the live map** (platform's `home.html`) the route is always the brightest line. It runs from `color-sea` at the start to `color-electric` at the destination, the two chevrons of the logo (by day from `color-signature` to `color-sea`). The ground is night-map navy, streets are slate blue and get brighter with the size of the road, parks a deep green, and buildings stay close to the ground colour. The colours are in `PALETTE` in platform's `map.js`, one set each for night, day and satellite. With a Google Maps key the page runs on Google Maps instead, in Google's own day and night colours; the route, the pins and the arrow stay ARAH's.
 - **Traffic is a status**, so it uses the system colours: `color-ok` clear, `color-warn` slow, `color-alert` jammed, always with the words beside it off the map.
 - **Kinds of places** (petrol, food, parking, EV charging …) have colours of their own to tell them apart on the map. They always come with their icon, and never stand for a status.
 - **While driving**, the next turn is the largest thing on the screen, on `color-signature` in both modes. One message at a time comes under it, and a faster way is offered, never taken without asking.
@@ -117,7 +117,7 @@ This file is for Claude and other AI coding tools: everything in ARAH Design Doc
 
 ### Colour
 
-Dark is the default mode. Names match the Tailwind v4 theme in `tailwind/styles.css`, so `--color-sea` here is `bg-sea` there. Names describe a role, so in light mode `color-ice` is the dark text colour and `color-abyss` the light page.
+Light is the default mode. Names match the Tailwind v4 theme in `tailwind/styles.css`, so `--color-sea` here is `bg-sea` there. Names describe a role, so in light mode `color-ice` is the dark text colour and `color-abyss` the light page.
 
 | Token | Dark | Light | Tailwind | Use |
 | --- | --- | --- | --- | --- |
@@ -792,8 +792,10 @@ A slider for a value on a scale, such as the opacity of the traffic layer on the
 - `.drawer`: Right-hand drawer (the assistant)
 - `.app`: The page: exactly the window, never scrolling
 - `.app-map`: The map, behind everything. A ring shows when it has keyboard focus
-- `.float`, `.deck`: What floats over the map: solid panels, so text never sits on streets
+- `.deck`, `.map-foot`, `.map-kind`: On Google Maps its logo and terms stay in view at the foot of the map: what floats there sits above them, and on a phone the map ends where the sheet begins
+- `.float`: What floats over the map: solid panels, so text never sits on streets
 - `.trip-fields`, `.trip-row`, `.trip-input`, `.trip-dot`, `.trip-dot-to`, `.trip-join`: From and to: two lines joined by the route between them
+- `.trip-options`, `.trip-option`: Voice guidance and Avoid tolls, right after the destination
 - `.sheet`, `.sheet-body`, `.sheet-foot`, `.sheet-grip`, `.sheet-title`, `.section-title`: The sheet: head, scrolling body, foot with the main action
 - `.app-tabs`, `.app-tab`: Explore, Saved, Trips
 - `.place-row`, `.is-lit`, `.cat-icon`, `.cat-tile`: A place in a list
@@ -801,6 +803,8 @@ A slider for a value on a scale, such as the opacity of the traffic layer on the
 - `.act`, `.act-main`, `.fact`: Actions on a place
 - `.modes`, `.mode`, `.route-card`, `.flow`, `.leave`: Ways to travel, and the routes
 - `.tools`, `.tool-group`, `.tool`, `.popup`, `.base`: Map tools
+- `.wait`: While an answer is on its way: the shape of what comes
+- `.connect-steps`: Connect Google Maps: what shows depends on whether it is on, off, or cannot run here
 - `.you-dot`, `.start-dot`, `.map-pin`, `.pin-body`, `.pin-hole`, `.map-pin-drop`, `.cat-pin`, `.report-pin`, `.no-reports`, `.nav-marker`, `.nav-halo`, `.nav-ring`, `.nav-arrow`: On the map: you, start, destination, places, reports, the arrow
 - `.pic`, `.pic-road`, `.pic-green`, `.pic-water`, `.pic-wall`, `.pic-roof`, `.is-me`, `.pic-spot`: A place's picture: the buildings around it, the place itself lit
 - `.drive-haze`: Haze at the horizon, so the far city falls back and the turn stands out
@@ -808,7 +812,7 @@ A slider for a value on a scale, such as the opacity of the traffic layer on the
 - `.map-toast`: A short message at the top of the map, with Undo when there is something to undo
 - `.scale`: The map's scale bar
 - `.dock`: Explore, Saved and Trips at the bottom of a phone
-- `.map-foot`, `.tools-browse`, `.drive`: While driving, only the drive display is on the map
+- `.tools-browse`, `.drive`: While driving, only the drive display is on the map
 - `.roads-panel`: The panel: the page ground, a little deeper at night so the map and the entry panel part clearly
 - `.roads-glow`: Light over the city: a Sea Blue haze on the horizon, Signature Blue rising from the street
 - `.roads`, `.roads-live`: The map: its line colour, its accent (the route and the arrow) and the arrow's glow, per mode
@@ -830,7 +834,7 @@ A slider for a value on a scale, such as the opacity of the traffic layer on the
 
 ## Dark and light mode
 
-- `data-color-mode="dark"` (the default) or `"light"` on `<html>` sets the mode. The colour tokens are redefined under it, so every `bg-*`, `text-*` and `border-*` follows on its own.
+- `data-color-mode="light"` (the default) or `"dark"` on `<html>` sets the mode. Always set it: without the attribute the dark values apply. The colour tokens are redefined under it, so every `bg-*`, `text-*` and `border-*` follows on its own.
 - `js/color-mode.js` sets the mode before the first paint, saves the choice in `localStorage` (`ash-family.colorMode`, shared by ASH, its products and their docs, and `arah.colorMode`), keeps open tabs in step and adds the mode to every link (`page.html#dark`), so it goes along to sites at another address. From your own code: `ARAH.colorMode.set('light')`, `.toggle()`, `.get()`, and `.subscribe(fn)` to redraw canvas drawings when the mode changes.
 - `data-color-mode="dark"` on any element keeps that area dark inside a light page (a dark basemap, say).
 - With Tailwind, the `light:` variant is for the rare change only light mode needs; it skips anything inside a forced-dark area.

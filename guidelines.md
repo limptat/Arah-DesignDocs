@@ -6,11 +6,11 @@ ARAH is ASH's road navigation platform: route planning and turn-by-turn navigati
 - **Tagline:** Every turn, made clear
 - **Look:** The city at night: a street map seen from above, quiet and exact, with the route in Electric Cyan and a solid navigation arrow driving it
 - **Personality:** Clear, precise, calm, dependable, quick
-- **Modes:** Dark by default, for driving at night, with a light mode for daylight and printed trip sheets
+- **Modes:** Light by default, for daylight and printed trip sheets, with a dark mode for driving at night
 
 ## Colour
 
-- Dark mode is the default and the brand's home. Light mode swaps the same tokens under `data-color-mode="light"` on `<html>`; never write a separate light colour into a component.
+- Light mode is the default; dark mode is for driving at night. Both use the same tokens, swapped under `data-color-mode` on `<html>`; never write a separate light or dark colour into a component.
 - Token names describe a **role**, not a hue: `color-ice` is the text colour (near-white in dark mode, deep navy in light), `color-abyss` is the page (night-map navy in dark, a cool paper map in light).
 - Grounds, from back to front: `color-abyss` page → `color-trench` panels and dialogs → `color-hull` menus, toasts and raised controls.
 - Text is `color-ice`. Secondary text is `color-ice` at reduced opacity: 70% for supporting lines, 60–65% for paragraphs, 50–55% for metadata. In light mode, use 72% or more for anything under 24px so it stays at least 4.5:1.
@@ -21,7 +21,7 @@ ARAH is ASH's road navigation platform: route planning and turn-by-turn navigati
 - **System colours are not brand colours.** Status uses only the four system colours: `color-ok` (green: done, valid, approved), `color-warn` (amber: needs attention, waiting), `color-alert` (red: blocked, missing, errors, destructive) and `color-info` (indigo: information, in review), plus grey for not started and a hatched fill for unknown. The brand colours (Signature Blue, Sea Blue, Electric Cyan, Aqua Teal) never show a status.
 - Solid state marks (`.state-done`, `.state-attention`, `.state-blocked`) use the brighter `color-*-mark` fills with a `color-on-mark` icon; the amber mark always takes an ink icon, never white.
 - **On the login page's city** streets are `color-ice` hairlines at low opacity, the expressway and bridges brighter, water `color-sea` at low opacity, and labels carry a halo in the page colour. Traffic is small lights in the line colour.
-- **On the live map** (platform's `home.html`) the route is always the brightest line. It runs from `color-sea` at the start to `color-electric` at the destination, the two chevrons of the logo (by day from `color-signature` to `color-sea`). The ground is night-map navy, streets are slate blue and get brighter with the size of the road, parks a deep green, and buildings stay close to the ground colour. The colours are in `PALETTE` in platform's `map.js`, one set each for night, day and satellite.
+- **On the live map** (platform's `home.html`) the route is always the brightest line. It runs from `color-sea` at the start to `color-electric` at the destination, the two chevrons of the logo (by day from `color-signature` to `color-sea`). The ground is night-map navy, streets are slate blue and get brighter with the size of the road, parks a deep green, and buildings stay close to the ground colour. The colours are in `PALETTE` in platform's `map.js`, one set each for night, day and satellite. With a Google Maps key the page runs on Google Maps instead, in Google's own day and night colours; the route, the pins and the arrow stay ARAH's.
 - **Traffic is a status**, so it uses the system colours: `color-ok` clear, `color-warn` slow, `color-alert` jammed, always with the words beside it off the map.
 - **Kinds of places** (petrol, food, parking, EV charging …) have colours of their own to tell them apart on the map. They always come with their icon, and never stand for a status.
 - **While driving**, the next turn is the largest thing on the screen, on `color-signature` in both modes. One message at a time comes under it, and a faster way is offered, never taken without asking.

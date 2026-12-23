@@ -1,5 +1,6 @@
 /* ARAH tokens as CSS variables only, for projects without Tailwind that want the colours, fonts and
-   sizes but not the component classes. Dark is the default; light applies under data-color-mode="light". */
+   sizes but not the component classes. ARAH opens in light: set data-color-mode="light" (or "dark")
+   on <html>. Without the attribute the dark values apply. */
 
 :root,
 [data-color-mode="dark"] {

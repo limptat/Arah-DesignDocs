@@ -196,7 +196,7 @@ tokens = {
     "version": 1,
     "meta": {"source": "platform", "paths": {"tokens": ["platform/src/styles.css"], "fonts": ["platform/assets/fonts"], "assets": ["platform/assets/img"]}, "synced": TODAY},
     "color": {
-        "note": "Dark is the default mode. Names match the Tailwind v4 theme in src/styles.css, so `--color-sea` here is `bg-sea` there. Names describe a role, so in light mode `color-ice` is the dark text colour and `color-abyss` the light page.",
+        "note": "Light is the default mode. Names match the Tailwind v4 theme in src/styles.css, so `--color-sea` here is `bg-sea` there. Names describe a role, so in light mode `color-ice` is the dark text colour and `color-abyss` the light page.",
         "themes": [{"id": "dark", "name": "Dark"}, {"id": "light", "name": "Light"}],
         "tokens": [{"name": n, "value": {"dark": d, "light": l}, "usage": u} for n, d, l, u in COLORS],
     },
@@ -275,7 +275,7 @@ Everything on this page is ready to copy. The values match `platform/src/styles.
 | Fonts | `project/fonts/archivo-variable.woff2`, `project/fonts/jetbrains-mono-variable.woff2` (both SIL Open Font License) |
 | Logos | The **Assets** page → Logos |
 
-Colour mode is an attribute on `<html>`: `data-color-mode="dark"` (default) or `"light"`. Put `data-color-mode="dark"` on any element to keep it dark inside a light page (a map that must stay dark can do this).
+Colour mode is an attribute on `<html>`: `data-color-mode="light"` (default) or `"dark"`. Always set it: without the attribute the dark values apply. Put `data-color-mode="dark"` on any element to keep it dark inside a light page (a map that must stay dark can do this).
 
 ## Tailwind v4 (`src/styles.css`)
 

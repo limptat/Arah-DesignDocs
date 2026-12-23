@@ -2,7 +2,7 @@
 
 > Design tokens, components and guidelines for building ARAH screens. ARAH is ASH's road navigation platform: route planning and turn-by-turn navigation with live traffic, every trip followed on one map, and arrival times people can trust.
 
-Build ARAH screens with the component classes and tokens in `tailwind/styles.css` (Tailwind CSS v4) or `css/arah.css` (plain CSS). Never invent colours, fonts or sizes: use the tokens. Dark mode is the default; light mode is the same tokens under `data-color-mode="light"`. Icons come from Lucide (ISC License); the fonts are Archivo and JetBrains Mono (SIL Open Font License 1.1).
+Build ARAH screens with the component classes and tokens in `tailwind/styles.css` (Tailwind CSS v4) or `css/arah.css` (plain CSS). Never invent colours, fonts or sizes: use the tokens. Light mode is the default; dark mode is the same tokens under `data-color-mode="dark"`. Icons come from Lucide (ISC License); the fonts are Archivo and JetBrains Mono (SIL Open Font License 1.1).
 
 ## Docs
 

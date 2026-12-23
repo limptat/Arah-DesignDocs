@@ -70,7 +70,7 @@ DED_HEADER = """/* ────────────────────�
    Put fonts/ and img/ in your static folder (public/ in most frameworks):
    the font and image URLs below point there.
 
-   Colour modes: dark (default) and light. Set data-color-mode="dark" | "light"
+   Colour modes: light (default) and dark. Set data-color-mode="light" | "dark"
    on <html>; the colour tokens below are swapped under that attribute, so
    every bg-*, text-*, border-* utility follows the mode without extra classes.
    Put data-color-mode="dark" on an element to keep it dark in light mode
@@ -119,7 +119,7 @@ MODE_INLINE = MODE_JS[MODE_JS.index("(() => {"):]   # the docs run the same scri
 (OUT / "js/color-mode.js").write_text(MODE_JS)
 (OUT / "tailwind").mkdir(exist_ok=True)
 (OUT / "tailwind/styles.css").write_text(STYLES)
-(OUT / "css/tokens.css").write_text("/* ARAH tokens as CSS variables only, for projects without Tailwind that want the colours, fonts and\n   sizes but not the component classes. Dark is the default; light applies under data-color-mode=\"light\". */\n\n" + PLAIN)
+(OUT / "css/tokens.css").write_text("/* ARAH tokens as CSS variables only, for projects without Tailwind that want the colours, fonts and\n   sizes but not the component classes. ARAH opens in light: set data-color-mode=\"light\" (or \"dark\")\n   on <html>. Without the attribute the dark values apply. */\n\n" + PLAIN)
 PLAIN_CSS = (OUT / "css/arah.css").read_text() if (OUT / "css/arah.css").exists() else ""   # made by build_css.py
 (OUT / "tokens/arah-colors.ts").write_text("// ARAH colours for canvas, D3 and WebGL code, which can't read CSS variables.\n\n" + TS)
 (OUT / "tokens/tokens.dtcg.json").write_text(DTCG)
@@ -384,7 +384,7 @@ LEAD = "ARAH is ASH's road navigation platform: route planning and turn-by-turn 
 FACTS = [("Name", "ARAH, from the Malay word for direction"), ("Tagline", "Every turn, made clear"),
          ("Look", "The city at night: a street map seen from above, quiet and exact, with the route in Electric Cyan and a solid navigation arrow driving it"),
          ("Personality", "Clear, precise, calm, dependable, quick"),
-         ("Modes", "Dark by default, for driving at night, with a light mode for daylight and printed trip sheets")]
+         ("Modes", "Light by default, for daylight and printed trip sheets, with a dark mode for driving at night")]
 FACTS_HTML = '<dl class="facts">' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in FACTS) + "</dl>"
 (OUT / "guidelines.md").write_text("# ARAH guidelines\n\n" + LEAD + "\n\n" + "\n".join(f"- **{k}:** {v}" for k, v in FACTS) + "\n\n" + rest)
 GUIDE = {m.group(1).strip(): m.group(2) for m in re.finditer(r"^## (.+?)\n(.*?)(?=^## |\Z)", rest, re.S | re.M)}
@@ -456,8 +456,8 @@ FORCED = '<div class="panel p-5">\n  <!-- Follows the page: light or dark -->\n 
 forced_preview = ('<div class="ds-stage"><div class="panel" style="padding:20px"><p class="panel-title" style="margin:0 0 4px">Route map</p>'
                   '<p class="mode-note">This panel follows the page.</p><div data-color-mode="dark" class="forced-demo"><span class="pill pill-live"><span class="live-dot"></span>12 on the road</span>'
                   '<span class="mode-note">This map area stays dark in both modes.</span></div></div></div>')
-page("colour-mode", "Foundations", "Dark and light mode", "Dark is the default and the brand's home. Light mode swaps the same tokens, so components never need a light version of their own.", [
-    sec("colour-mode", "How it works", "<ul><li>An attribute on <code>&lt;html&gt;</code> sets the mode: <code>data-color-mode=\"dark\"</code> (default) or <code>\"light\"</code>.</li><li>The colour tokens are redefined under that attribute, so every <code>bg-*</code>, <code>text-*</code> and <code>border-*</code> follows on its own.</li><li>The choice stays: on every page, after a reload and in every open tab. It also goes along to the other sites of the family: ASH, its four products and their Design Docs. It is saved in <code>localStorage</code> under <code>ash-family.colorMode</code> (and <code>arah.colorMode</code>), and every link takes it along (<code>page.html#dark</code>), because sites at different addresses don't share storage.</li><li>Switching is instant: no transitions while the mode changes.</li><li>Token names describe a role, not a hue: in light mode <code>color-ice</code> is the dark navy text and <code>color-abyss</code> the Ice White page.</li></ul>"),
+page("colour-mode", "Foundations", "Dark and light mode", "ARAH opens in light, and dark is one press away for driving at night. Both use the same tokens, so components never need a version of their own for either.", [
+    sec("colour-mode", "How it works", "<ul><li>An attribute on <code>&lt;html&gt;</code> sets the mode: <code>data-color-mode=\"light\"</code> (default) or <code>\"dark\"</code>. Always set it: without the attribute the dark values apply.</li><li>The colour tokens are redefined under that attribute, so every <code>bg-*</code>, <code>text-*</code> and <code>border-*</code> follows on its own.</li><li>The choice stays: on every page, after a reload and in every open tab. It also goes along to the other sites of the family: ASH, its four products and their Design Docs. It is saved in <code>localStorage</code> under <code>ash-family.colorMode</code> (and <code>arah.colorMode</code>), and every link takes it along (<code>page.html#dark</code>), because sites at different addresses don't share storage.</li><li>Switching is instant: no transitions while the mode changes.</li><li>Token names describe a role, not a hue: in light mode <code>color-ice</code> is the dark navy text and <code>color-abyss</code> the Ice White page.</li></ul>"),
     sec("colour-mode", "Keeping an area dark", "<p>Put <code>data-color-mode=\"dark\"</code> on any element to keep it dark inside a light page. A dark basemap can, so its colours stay true. Switch modes to see it.</p>"
         f'<figure class="example"><div class="ex-preview stripes">{forced_preview}</div>{code_window([("HTML", "html", FORCED)])}</figure>'),
     sec("colour-mode", "One-off light tweaks", "<p>With Tailwind, the stylesheet adds a <code>light:</code> variant for the rare change that only light mode needs. It skips anything inside a forced-dark area. Without Tailwind, write the same as a <code>[data-color-mode=\"light\"]</code> selector.</p>" + code_window([("HTML", "html", '<div class="bg-sea/10 light:bg-sea/[0.07]">…</div>')])),
@@ -661,7 +661,7 @@ AI_RULES = f"""- Build screens from ARAH's component classes: {COMP_CLASSES}. Us
 - Take every colour from the ARAH tokens: as Tailwind utilities (`bg-abyss`, `bg-trench`, `text-ice/70`, `border-ice/10`, `bg-sea`) or as CSS variables (`var(--color-trench)`). Never use Tailwind's default palette (`blue-500`, `gray-800`) or a hex value of your own.
 - Spacing, sizes and corners use Tailwind's standard scale on a 4px grid, as the tokens list. Controls are 40px tall (`h-10`), 32px in dense toolbars, 48px only for the one main action of an empty state.
 - Archivo (`font-sans`) for everything you read; JetBrains Mono (`font-mono`) for machine values: IDs, keys, coordinates, distances, times, counters.
-- Dark mode is the default. Light mode swaps the same tokens under `data-color-mode="light"` on `<html>`, so never write a separate light colour into a component. Load `js/color-mode.js` in the `<head>`, before the stylesheet. Put `data-color-mode="dark"` on an area that must stay dark, such as video.
+- Light mode is the default. Both modes use the same tokens, swapped under `data-color-mode="light"` or `"dark"` on `<html>`, so never write a separate light or dark colour into a component. Load `js/color-mode.js` in the `<head>`, before the stylesheet. Put `data-color-mode="dark"` on an area that must stay dark, such as video.
 - State lives in attributes, and the styles follow them: `aria-checked` on switches, `aria-selected` on tabs, `aria-current="page"` on nav links, `aria-pressed` on toggle buttons, `aria-invalid` on fields, and `disabled`. Bind your framework's state to these attributes.
 - One primary button (`btn-primary`) per view. `btn-danger` is only for stop and delete, behind a confirmation dialog.
 - On a map, the route (its line and the arrow driving it) is `color-electric` (`#026BE3` by day); streets are `color-ice` hairlines at low opacity, main roads drawn with their width and a step brighter; water is `color-sea` at low opacity. A status on the map still uses the system colours, with its word.
@@ -843,7 +843,7 @@ for n in ORDER:
     rd = (DS / "components" / n / "README.md").read_text().split("\n", 1)[1].strip()
     comps += f"### {LABEL.get(n, n)}\n\n{demote(rd, 2)}\n\n"
 others = "".join(f'- {", ".join("`." + c + "`" for c in other[k])}: {k}\n' for k in order if k != "—")
-MODE_MD = """- `data-color-mode="dark"` (the default) or `"light"` on `<html>` sets the mode. The colour tokens are redefined under it, so every `bg-*`, `text-*` and `border-*` follows on its own.
+MODE_MD = """- `data-color-mode="light"` (the default) or `"dark"` on `<html>` sets the mode. Always set it: without the attribute the dark values apply. The colour tokens are redefined under it, so every `bg-*`, `text-*` and `border-*` follows on its own.
 - `js/color-mode.js` sets the mode before the first paint, saves the choice in `localStorage` (`ash-family.colorMode`, shared by ASH, its products and their docs, and `arah.colorMode`), keeps open tabs in step and adds the mode to every link (`page.html#dark`), so it goes along to sites at another address. From your own code: `ARAH.colorMode.set('light')`, `.toggle()`, `.get()`, and `.subscribe(fn)` to redraw canvas drawings when the mode changes.
 - `data-color-mode="dark"` on any element keeps that area dark inside a light page (a dark basemap, say).
 - With Tailwind, the `light:` variant is for the rare change only light mode needs; it skips anything inside a forced-dark area.
@@ -926,7 +926,7 @@ LLMS = f"""# ARAH Design Kit
 
 > {SUMMARY}
 
-Build ARAH screens with the component classes and tokens in `tailwind/styles.css` (Tailwind CSS v4) or `css/arah.css` (plain CSS). Never invent colours, fonts or sizes: use the tokens. Dark mode is the default; light mode is the same tokens under `data-color-mode="light"`. Icons come from Lucide (ISC License); the fonts are Archivo and JetBrains Mono (SIL Open Font License 1.1).
+Build ARAH screens with the component classes and tokens in `tailwind/styles.css` (Tailwind CSS v4) or `css/arah.css` (plain CSS). Never invent colours, fonts or sizes: use the tokens. Light mode is the default; dark mode is the same tokens under `data-color-mode="dark"`. Icons come from Lucide (ISC License); the fonts are Archivo and JetBrains Mono (SIL Open Font License 1.1).
 
 ## Docs
 
@@ -974,7 +974,7 @@ KIT_JSON = json.dumps({"name": KIT, "root": "arah-design-kit/", "texts": KIT_TEX
 search_json = json.dumps(SEARCH, ensure_ascii=False).replace("</", "<\\/")
 
 doc = f'''<!DOCTYPE html>
-<html lang="en" data-color-mode="dark">
+<html lang="en" data-color-mode="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

@@ -14,7 +14,7 @@ Everything on this page is ready to copy. The values match `platform/src/styles.
 | Fonts | `project/fonts/archivo-variable.woff2`, `project/fonts/jetbrains-mono-variable.woff2` (both SIL Open Font License) |
 | Logos | The **Assets** page → Logos |
 
-Colour mode is an attribute on `<html>`: `data-color-mode="dark"` (default) or `"light"`. Put `data-color-mode="dark"` on any element to keep it dark inside a light page (a map that must stay dark can do this).
+Colour mode is an attribute on `<html>`: `data-color-mode="light"` (default) or `"dark"`. Always set it: without the attribute the dark values apply. Put `data-color-mode="dark"` on any element to keep it dark inside a light page (a map that must stay dark can do this).
 
 ## Tailwind v4 (`src/styles.css`)
 
