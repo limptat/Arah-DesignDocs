@@ -278,9 +278,6 @@
   .gap-2 {
     gap: calc(var(--spacing) * 2);
   }
-  .gap-2\.5 {
-    gap: calc(var(--spacing) * 2.5);
-  }
   .gap-3 {
     gap: calc(var(--spacing) * 3);
   }
@@ -448,9 +445,6 @@
   .py-1 {
     padding-block: var(--spacing);
   }
-  .py-1\.5 {
-    padding-block: calc(var(--spacing) * 1.5);
-  }
   .py-2 {
     padding-block: calc(var(--spacing) * 2);
   }
@@ -567,12 +561,6 @@
       color: color-mix(in oklab, var(--color-ice) 70%, transparent);
     }
   }
-  .text-ice\/80 {
-    color: color-mix(in srgb, #EDF3F8 80%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--color-ice) 80%, transparent);
-    }
-  }
   .text-ice\/85 {
     color: color-mix(in srgb, #EDF3F8 85%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -677,12 +665,6 @@
   @media (width >= 64rem) {
     .lg\:px-6 {
       padding-inline: calc(var(--spacing) * 6);
-    }
-  }
-  .light\:text-ice\/85:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
-    color: color-mix(in srgb, #EDF3F8 85%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--color-ice) 85%, transparent);
     }
   }
   .light\:text-sea:where([data-color-mode="light"], [data-color-mode="light"] *):not(:where([data-color-mode="dark"], [data-color-mode="dark"] *)) {
