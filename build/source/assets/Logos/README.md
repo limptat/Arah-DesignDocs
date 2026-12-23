@@ -2,7 +2,7 @@
 
 The colour files are platform's own (`assets/img`); `build_logos.py` makes the one-colour logos and the app icons from them, and a PNG of every file. They don't take CSS `color`, so pick the file for the ground.
 
-- `arah-logo.svg`: the logo for white and light grounds. The symbol (an up chevron in Sea Blue and a down chevron in Electric Cyan, a route that turns) beside *ARAH* in Sea Blue, on one line. 108 × 35.
+- `arah-logo.svg`: the logo for white and light grounds. The symbol (an up chevron in Sea Blue and a down chevron in Electric Cyan, a route that turns) beside *ARAH* in Sea Blue, in rounded letters, on one line. 133 × 43.
 - `arah-logo-reversed.svg`: the logo for Signature Blue and dark grounds, and dark mode. The up chevron and the wordmark in near-white (`#F7F7F7`); the down chevron stays Electric Cyan.
 - `arah-logo-black.svg`: one colour, near-black (`#181818`), for light grounds where colour isn't possible: print, engraving, partner pages in one colour.
 - `arah-logo-white.svg`: one colour, white, for dark grounds and photos where colour isn't possible.
