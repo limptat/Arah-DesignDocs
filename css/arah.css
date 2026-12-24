@@ -3833,6 +3833,36 @@
       }
     }
   }
+  .panel-show {
+    position: absolute;
+    top: calc(var(--spacing) * 3);
+    left: calc(var(--spacing) * 3);
+    z-index: 20;
+    display: none;
+  }
+  @media (width >= 48rem) {
+    .app:is([data-panel="hidden"], [data-panel="opening"]) {
+      --side: 0px;
+    }
+    .app[data-panel="hidden"] .deck {
+      --tw-translate-x: -100%;
+      translate: var(--tw-translate-x) var(--tw-translate-y);
+    }
+    .app[data-panel="hidden"]:not([data-view="drive"]) .panel-show {
+      display: flex;
+      transition-property: opacity;
+      transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+      transition-duration: var(--tw-duration, var(--default-transition-duration));
+      --tw-duration: 300ms;
+      transition-duration: 300ms;
+      @media (prefers-reduced-motion: reduce) {
+        transition-property: none;
+      }
+      @starting-style {
+        opacity: 0%;
+      }
+    }
+  }
   .popup {
     position: absolute;
     z-index: 30;
