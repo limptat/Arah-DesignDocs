@@ -517,12 +517,12 @@ C["ProfileDropdown"] = (page("Navigation", 300, "Profile dropdown", f"""
       </button>
     </div>
     <div id="pd-menu" class="menu mt-2 w-64" role="menu" aria-label="Account">
-      <dl class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 px-4 pt-3.5 pb-3">
-        <dt class="text-xs text-ice/55">Name</dt>
-        <dd class="truncate text-sm font-semibold">Aisha Rahman</dd>
-        <dt class="text-xs text-ice/55">Role</dt>
-        <dd><span class="inline-flex items-center gap-1.5 rounded-md border border-ice/10 bg-ice/[0.05] px-2 py-0.5 text-xs font-medium text-ice/85">Dispatcher</span></dd>
-      </dl>
+      <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 px-4 pt-3.5 pb-3">
+        <div class="text-xs text-ice/55">Name</div>
+        <div class="truncate text-sm font-semibold">Aisha Rahman</div>
+        <div class="text-xs text-ice/55">Role</div>
+        <div><span class="inline-flex items-center gap-1.5 rounded-md border border-ice/10 bg-ice/[0.05] px-2 py-0.5 text-xs font-medium text-ice/85">Dispatcher</span></div>
+      </div>
       <div class="h-px bg-ice/[0.08]" role="separator"></div>
       <div class="p-1.5">
         <button type="button" role="menuitem" class="menu-item">{LOGOUT4}Sign out</button>
@@ -545,7 +545,7 @@ The account button at the right of the app header, and the menu it opens with th
     <svg class="chevron hidden size-4 text-ice/50 sm:block" …>…</svg>
   </button>
   <div id="user-menu" class="menu absolute top-full right-0 z-50 mt-2 w-64" role="menu" aria-label="Account" tabindex="-1" hidden>
-    <dl class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 px-4 pt-3.5 pb-3">…</dl>
+    <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 px-4 pt-3.5 pb-3">…</div>
     <div class="h-px bg-ice/[0.08]" role="separator"></div>
     <div class="p-1.5">
       <button type="button" role="menuitem" class="menu-item"><svg class="size-4" …>…</svg>Sign out</button>

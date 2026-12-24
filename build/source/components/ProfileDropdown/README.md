@@ -13,7 +13,7 @@ The account button at the right of the app header, and the menu it opens with th
     <svg class="chevron hidden size-4 text-ice/50 sm:block" …>…</svg>
   </button>
   <div id="user-menu" class="menu absolute top-full right-0 z-50 mt-2 w-64" role="menu" aria-label="Account" tabindex="-1" hidden>
-    <dl class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 px-4 pt-3.5 pb-3">…</dl>
+    <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 px-4 pt-3.5 pb-3">…</div>
     <div class="h-px bg-ice/[0.08]" role="separator"></div>
     <div class="p-1.5">
       <button type="button" role="menuitem" class="menu-item"><svg class="size-4" …>…</svg>Sign out</button>
