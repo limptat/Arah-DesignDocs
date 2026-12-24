@@ -85,6 +85,8 @@ This file is for Claude and other AI coding tools: everything in ARAH Design Doc
 
 - In dark mode, depth comes from the three grounds and hairlines, not shadows. Panels have a 7% `color-ice` border and no shadow.
 - Only floating layers cast shadows: `shadow-tip`, `shadow-menu`, `shadow-toast`, `shadow-dialog`. In light mode panels get the faint `shadow-panel`.
+- The main panel does not float. On the map page it is fixed to the left edge at full height (`.deck`), with one hairline to the map and no gap, rounded corners or shadow, as AIROV's Vision page has it. The map starts beside it, never under it. Only on a phone do its parts lie over the map.
+- Mode (light and dark) is for panels and controls. The map has a look of its own, day, night or satellite, picked in **Map layers** only. Neither changes the other. Pins and labels drawn on the map take the map's colours (`data-map-tone`), so they stay readable in every pairing.
 - What floats over the live map is solid `color-trench` with a 9% border and `shadow-xl` (`.float`), so text never sits on streets. Small notes on the map, such as the scale, are `color-trench` at 85%. The example map of Cyberjaya is OpenStreetMap data, so its credit, *© OpenStreetMap* (`.map-credit`), stays in view on every screen that shows it, on phones and while driving too.
 - Dialogs dim the page with `color-abyss` at 72% and a 4px blur (light mode: deep navy at 32%).
 - Toasts and the sticky header are slightly translucent (`color-hull` at 95%, `color-abyss` at 85%) with a backdrop blur.
@@ -798,10 +800,10 @@ A slider for a value on a scale, such as the opacity of the traffic layer on the
 - `.amount`: What stands out, in this order, on every screen: 1 the one thing you came for: Where to?, the time of the chosen route, the next turn, and one blue button 2 what you compare it with: names, the other routes, distances (15–17px, full-strength text) 3 what explains it: kinds, addresses, labels over a group (13px, text-ice/65) Status colours stay on the words and dots they belong to. Solid Sea Blue is for the main action and for what is on.
 - `.link-quiet`: A small text action beside a heading (Clear): there when you look for it, never louder than the heading
 - `.app`: The page: exactly the window, never scrolling
-- `.app-map`: The map, behind everything. A ring shows when it has keyboard focus
-- `.deck`, `.map-foot`, `.map-kind`: On Google Maps its logo and terms stay in view at the foot of the map: what floats there sits above them, and on a phone the map ends where the sheet begins
+- `.app-map`: The map, from the panel to the right edge. A ring shows when it has keyboard focus
+- `.map-foot`, `.map-kind`: On Google Maps its logo and terms stay in view at the foot of the map: what floats there sits above them, and on a phone the map ends where the sheet begins
 - `.map-credit`: The credit OpenStreetMap asks for: always on the map, on every screen and size
-- `.float`: What floats over the map: solid panels, so text never sits on streets
+- `.float`, `.deck`: What floats over the map: solid panels, so text never sits on streets
 - `.trip-fields`, `.trip-row`, `.trip-row-to`, `.trip-input`, `.trip-dot`, `.trip-dot-to`, `.trip-join`: From and to: two lines joined by the route between them. The destination is the larger one: it is what you are asked
 - `.trip-options`, `.trip-option`: Voice guidance and Avoid tolls, right after the destination
 - `.sheet`, `.sheet-body`, `.sheet-foot`, `.sheet-grip`, `.sheet-title`, `.sheet-title-sub`: The sheet: head, scrolling body, foot with the main action
