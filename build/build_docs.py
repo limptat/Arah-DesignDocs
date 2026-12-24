@@ -1006,7 +1006,7 @@ doc = f'''<!DOCTYPE html>
       <span class="brand-name">Design Docs</span>
     </a>
     <span class="version">v1.0</span>
-    <button type="button" class="search-btn" data-open-search aria-label="Search">{I_SEARCH}<span class="search-label">Quick search…</span><kbd class="kbd">⌘K</kbd></button>
+    <button type="button" class="search-btn" data-open-search aria-keyshortcuts="Meta+K Control+K">{I_SEARCH}<span class="search-label">Quick search…</span><kbd class="kbd">⌘K</kbd></button>
     <div class="mode-switch" role="group" aria-label="Colour mode">
       <button type="button" data-set-mode="light" aria-pressed="false" aria-label="Light mode" data-tip="Light mode">{I_SUN}</button>
       <button type="button" data-set-mode="dark" aria-pressed="true" aria-label="Dark mode" data-tip="Dark mode">{I_MOON}</button>
